@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Light Behind Every Door — Solo-Living Elderly Safety & Support Dashboard</title>
-  <!-- Lightweight Leaflet Web GIS Engine -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
   <style>
     :root {
       --bg-canvas: #E5E0D3;
@@ -170,10 +166,10 @@
       animation: pulse 1.6s infinite;
     }
 
-    /* Main Bento Grid */
+    /* Main Bento Grid (60% Left Triage Workspace / 40% Right Monitors) */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.48fr 1fr;
       gap: 14px;
       align-items: stretch;
     }
@@ -210,8 +206,8 @@
       color: var(--text-secondary);
     }
 
-    /* Map Controls & Container */
-    .map-toolbar {
+    /* Left Panel: Triage Controls & Corridor Summary */
+    .triage-toolbar {
       padding: 10px 14px;
       background: #F8F6F0;
       border-bottom: 1px solid var(--border-subtle);
@@ -222,32 +218,25 @@
       gap: 8px;
     }
 
-    .layer-toggles {
+    .filter-group {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      align-items: center;
     }
 
-    .toggle-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
+    .filter-select, .search-input {
+      font-size: 0.75rem;
+      padding: 5px 9px;
+      border-radius: 6px;
       border: 1px solid var(--border-subtle);
       background: #fff;
-      color: var(--text-secondary);
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
-    .toggle-chip.active {
-      background: var(--accent-navy);
-      color: #fff;
-      border-color: var(--accent-navy);
+    .search-input {
+      width: 170px;
     }
 
     .btn-route {
@@ -273,84 +262,204 @@
       background: var(--accent-amber);
     }
 
-    .map-viewport {
+    /* Corridor Summary Pills (Visualizing the 15 Blind Spots & 375 Buildings by Cluster) */
+    .corridor-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 11px 14px;
+      background: #FAF8F2;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .corridor-box {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border-top: 3px solid #A52A2A;
+    }
+
+    .corridor-box:hover, .corridor-box.selected {
+      border-color: var(--accent-navy);
+      background: #F2F6F8;
+      transform: translateY(-1px);
+    }
+
+    .corridor-name {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .corridor-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 4px;
+    }
+
+    .corridor-bldgs {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent-coral);
+    }
+
+    .corridor-score {
+      font-size: 0.67rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Route Planner Drawer / Box inside Triage Panel */
+    .route-box {
+      display: none;
+      margin: 10px 14px 0;
+      padding: 11px 13px;
+      background: #1B2624;
+      color: #FAF8F2;
+      border-radius: var(--radius-md);
+      font-size: 0.76rem;
+    }
+
+    .route-box.visible {
+      display: block;
+    }
+
+    .route-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .route-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .route-step {
+      background: rgba(255,255,255,0.08);
+      padding: 7px 9px;
+      border-radius: 6px;
+      border-left: 3px solid #FACC15;
+    }
+
+    .route-step strong {
+      display: block;
+      font-size: 0.74rem;
+      color: #FDE047;
+    }
+
+    .route-step span {
+      font-size: 0.68rem;
+      color: #D4CEC0;
+    }
+
+    /* Main Workspace Body: Table + Slide-in Detail Card */
+    .workspace-body {
       position: relative;
       flex: 1;
-      min-height: 465px;
-      background: #E8ECEF;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
 
-    #gis-map {
+    .table-wrap {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 365px;
+    }
+
+    table.triage-table {
       width: 100%;
-      height: 100%;
-      min-height: 465px;
-      z-index: 1;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      text-align: left;
     }
 
-    .leaflet-control-attribution {
-      font-size: 10px !important;
-      background: rgba(252, 251, 248, 0.85) !important;
-    }
-
-    /* Map Legend Overlay matching user's RiskScore crimson ramp + yellow aged building points */
-    .map-legend {
-      position: absolute;
-      bottom: 18px;
-      left: 12px;
-      background: rgba(252, 251, 248, 0.96);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 9px 11px;
-      font-size: 0.7rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
-      z-index: 500;
-    }
-
-    .legend-title {
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--text-primary);
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 3.5px;
+    table.triage-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-subcard);
       color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 2;
     }
 
-    .legend-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 2px;
-      flex-shrink: 0;
+    table.triage-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #ECE7DA;
+      vertical-align: middle;
     }
 
-    .legend-yellow-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #FACC15;
-      border: 1.5px solid #854D0E;
-      flex-shrink: 0;
+    table.triage-table tbody tr {
+      cursor: pointer;
+      transition: background 0.12s;
     }
 
-    /* Slide-over Building Detail Card */
+    table.triage-table tbody tr:hover {
+      background: #F4F1E8;
+    }
+
+    table.triage-table tbody tr.active-row {
+      background: #E8F1F5;
+    }
+
+    .risk-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      color: #fff;
+    }
+
+    .risk-critical { background: #67001F; }
+    .risk-high { background: #A52A2A; }
+    .risk-elevated { background: #D95F4E; }
+
+    .checkin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .cb-overdue { background: var(--accent-coral-bg); color: var(--accent-coral); }
+    .cb-pending { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .cb-safe { background: var(--accent-teal-bg); color: var(--accent-teal); }
+
+    /* Building Detail Drawer inside Workspace */
     .detail-drawer {
       position: absolute;
-      top: 12px;
+      top: 10px;
       right: 12px;
-      width: 275px;
-      background: rgba(252, 251, 248, 0.98);
+      width: 280px;
+      background: rgba(252, 251, 248, 0.99);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      box-shadow: 0 6px 20px rgba(27, 38, 36, 0.22);
+      padding: 13px 15px;
+      box-shadow: 0 8px 24px rgba(27, 38, 36, 0.22);
       transform: translateX(120%);
       transition: transform 0.25s ease;
-      z-index: 600;
+      z-index: 20;
     }
 
     .detail-drawer.open {
@@ -367,7 +476,7 @@
     }
 
     .drawer-header h4 {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -375,7 +484,7 @@
     .drawer-close {
       background: none;
       border: none;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       color: var(--text-secondary);
       line-height: 1;
@@ -385,68 +494,12 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.75rem;
-      padding: 4px 0;
+      padding: 4.5px 0;
       border-bottom: 1px dashed #E5E0D3;
     }
 
-    .detail-row span:first-child {
-      color: var(--text-secondary);
-    }
-
-    .detail-row span:last-child {
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    /* Route Banner */
-    .route-banner {
-      position: absolute;
-      top: 12px;
-      left: 52px;
-      background: #1B2624;
-      color: #FAF8F2;
-      padding: 8px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.74rem;
-      display: none;
-      max-width: 315px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
-      z-index: 550;
-    }
-
-    .route-banner.visible {
-      display: block;
-    }
-
-    .route-stop-badge {
-      background: #1E3A4C;
-      color: #fff;
-      border: 2px solid #FACC15;
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    .facility-icon-box {
-      background: #1E3A4C;
-      color: #fff;
-      border: 1.5px solid #fff;
-      border-radius: 4px;
-      width: 18px;
-      height: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-    }
+    .detail-row span:first-child { color: var(--text-secondary); }
+    .detail-row span:last-child { font-weight: 700; color: var(--text-primary); }
 
     /* Right Column Stack */
     .right-stack {
@@ -668,20 +721,9 @@
       white-space: nowrap;
     }
 
-    .tag-enroute {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber);
-    }
-
-    .tag-safe {
-      background: var(--accent-teal-bg);
-      color: var(--accent-teal);
-    }
-
-    .tag-medical {
-      background: var(--accent-coral-bg);
-      color: var(--accent-coral);
-    }
+    .tag-enroute { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .tag-safe { background: var(--accent-teal-bg); color: var(--accent-teal); }
+    .tag-medical { background: var(--accent-coral-bg); color: var(--accent-coral); }
 
     /* Modal & Toast */
     .modal-backdrop {
@@ -695,9 +737,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: var(--bg-card);
@@ -709,28 +749,11 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
 
-    .modal-box h4 {
-      font-size: 0.96rem;
-      margin-bottom: 4px;
-    }
+    .modal-box h4 { font-size: 0.96rem; margin-bottom: 4px; }
+    .modal-box p { font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 12px; }
 
-    .modal-box p {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.74rem; font-weight: 600; margin-bottom: 3px; }
     .form-group input, .form-group select {
       width: 100%;
       padding: 7px 9px;
@@ -763,26 +786,18 @@
       z-index: 1100;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
-    @media (max-width: 980px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      .map-viewport, #gis-map {
-        min-height: 400px;
-      }
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+      .corridor-strip { grid-template-columns: repeat(2, 1fr); }
+      .route-steps { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .corridor-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -795,8 +810,8 @@
         <p>Spatial Early-Warning &amp; Proactive Outreach Console for Hong Kong District Care Teams &amp; NGOs</p>
       </div>
       <div class="header-meta">
-        <span class="live-pill"><span class="live-dot"></span> Live GIS Monitoring</span>
-        <span style="color:#D4CEC0;">15 Priority Blind Spots · 375 Risk Nodes</span>
+        <span class="live-pill"><span class="live-dot"></span> Active Triage Console</span>
+        <span style="color:#D4CEC0;">15 Priority Blind Spots · 375 Aged Buildings</span>
       </div>
     </header>
 
@@ -832,44 +847,127 @@
 
     <!-- Main Bento Grid -->
     <main class="main-grid">
-      <!-- 2. Left/Center Main Panel: Real Web GIS Map (Aligned with Actual Analysis Result) -->
+      <!-- 2. Left/Center Main Panel: Priority Blind Spots & Aged Building Triage Matrix -->
       <section class="panel-card">
         <div class="panel-header">
           <div>
-            <div class="panel-title">Interactive Care &amp; Spatial Risk Map (15 Alert Blind Spots &amp; 375 Aged Buildings)</div>
-            <div class="panel-subtitle">Crimson polygons show the 15 priority STPUG blind spots (RiskScore 0.489–0.576); yellow pins mark aged buildings (&ge;40 yrs)</div>
+            <div class="panel-title">Priority Blind Spots &amp; Aged Building Outreach Triage (375 Risk Nodes)</div>
+            <div class="panel-subtitle">Filter by blind-spot corridor or check-in status, click any building row to inspect &amp; dispatch Care Buddies</div>
           </div>
         </div>
 
-        <div class="map-toolbar">
-          <div class="layer-toggles">
-            <button class="toggle-chip active" data-layer="blindspots" onclick="toggleGisLayer(this)">15 Alert Blind Spots</button>
-            <button class="toggle-chip active" data-layer="buildings" onclick="toggleGisLayer(this)">375 Aged Buildings</button>
-            <button class="toggle-chip active" data-layer="facilities" onclick="toggleGisLayer(this)">Elderly Centres &amp; Hospitals</button>
-            <button class="toggle-chip" data-layer="isochrones" onclick="toggleGisLayer(this)">15-Min Walk Isochrones</button>
+        <!-- Filter & Route Toolbar -->
+        <div class="triage-toolbar">
+          <div class="filter-group">
+            <select class="filter-select" id="filter-corridor" onchange="renderTable()">
+              <option value="ALL">All 15 Priority Blind Spots (375 Bldgs)</option>
+              <option value="North Border">North Border Corridor (251 Bldgs)</option>
+              <option value="Central NT">Central NT / Lam Tsuen Valley (63 Bldgs)</option>
+              <option value="Tuen Mun West">Tuen Mun West Coast (25 Bldgs)</option>
+              <option value="South Lantau">South Lantau &amp; Tai O (21 Bldgs)</option>
+              <option value="Sai Kung & South">Sai Kung Fringe &amp; HK South (15 Bldgs)</option>
+            </select>
+
+            <select class="filter-select" id="filter-status" onchange="renderTable()">
+              <option value="ALL">All Check-in Statuses</option>
+              <option value="Overdue">Overdue (&gt;24h) Only</option>
+              <option value="Pending">Pending Window</option>
+              <option value="Safe">Checked In (Safe)</option>
+            </select>
+
+            <input type="text" class="search-input" id="search-bldg" placeholder="Search building or ID..." oninput="renderTable()" />
           </div>
+
           <button class="btn-route" id="btn-plan-route" onclick="toggleOutreachRoute()">
             <span>&#10148; Plan Outreach Route</span>
           </button>
         </div>
 
-        <div class="map-viewport">
-          <div class="route-banner" id="route-banner">
-            <strong>Optimized Social Worker Route (North Border Corridor)</strong><br />
-            4 Stops · Est. Walk: <strong>28 mins (1.6 km)</strong> · 3D Pedestrian Network
+        <!-- 5 Geographic Cluster Summary Cards (Directly reflecting the crimson clusters in ArcGIS results) -->
+        <div class="corridor-strip">
+          <div class="corridor-box" onclick="selectCorridor('North Border', this)">
+            <div class="corridor-name">North Border (Sha Tau Kok)</div>
+            <div class="corridor-metrics">
+              <span class="corridor-bldgs">251 Bldgs</span>
+              <span class="corridor-score">Max 0.576</span>
+            </div>
           </div>
 
-          <div id="gis-map"></div>
+          <div class="corridor-box" onclick="selectCorridor('Central NT', this)">
+            <div class="corridor-name">Central NT (Pat Heung)</div>
+            <div class="corridor-metrics">
+              <span class="corridor-bldgs">63 Bldgs</span>
+              <span class="corridor-score">Max 0.531</span>
+            </div>
+          </div>
 
-          <!-- Legend matching exact ArcGIS Pro RiskScore ramp + Yellow Building Pins -->
-          <div class="map-legend">
-            <div class="legend-title">Priority Alert Blind Spots (RiskScore)</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:#67001F;"></span> 0.554 – 0.576 (Critical Priority)</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:#A52A2A;"></span> 0.524 – 0.553 (High Priority)</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:#E0826D;"></span> 0.501 – 0.523 (Elevated Risk)</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:#F4B8A8;"></span> 0.489 – 0.500 (Moderate Blind Spot)</div>
-            <div class="legend-item" style="margin-top:4px;"><span class="legend-yellow-dot"></span> Aged Building (&ge;40 yrs, Clickable)</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:#1E3A4C;"></span> Elderly Centre / Hospital</div>
+          <div class="corridor-box" onclick="selectCorridor('Tuen Mun West', this)">
+            <div class="corridor-name">Tuen Mun West Coast</div>
+            <div class="corridor-metrics">
+              <span class="corridor-bldgs">25 Bldgs</span>
+              <span class="corridor-score">Max 0.556</span>
+            </div>
+          </div>
+
+          <div class="corridor-box" onclick="selectCorridor('South Lantau', this)">
+            <div class="corridor-name">South Lantau &amp; Tai O</div>
+            <div class="corridor-metrics">
+              <span class="corridor-bldgs">21 Bldgs</span>
+              <span class="corridor-score">Max 0.568</span>
+            </div>
+          </div>
+
+          <div class="corridor-box" onclick="selectCorridor('Sai Kung & South', this)">
+            <div class="corridor-name">Sai Kung Fringe &amp; South</div>
+            <div class="corridor-metrics">
+              <span class="corridor-bldgs">15 Bldgs</span>
+              <span class="corridor-score">Max 0.529</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Optimized Outreach Route Plan -->
+        <div class="route-box" id="route-box">
+          <div class="route-box-header">
+            <strong>Optimized Social Worker Outreach Sequence (North Border Priority Cluster · Est. 28 mins walk)</strong>
+            <span style="color:#6EE7B7; font-size:0.7rem;">3D Pedestrian Least-Effort Path</span>
+          </div>
+          <div class="route-steps">
+            <div class="route-step">
+              <strong>Stop 1 · 09:30 AM</strong>
+              <span>Sha Tau Kok Old Bldg (26h Overdue · 54y)</span>
+            </div>
+            <div class="route-step">
+              <strong>Stop 2 · 10:05 AM</strong>
+              <span>Ta Kwu Ling House 14 (14h Pending · 49y)</span>
+            </div>
+            <div class="route-step">
+              <strong>Stop 3 · 10:40 AM</strong>
+              <span>Kwu Tung North House (11h Pending · 47y)</span>
+            </div>
+            <div class="route-step">
+              <strong>Stop 4 · 11:15 AM</strong>
+              <span>Luk Keng Tenement (Wellness Check · 58y)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Aged Building Triage Table + Slide-over Detail Card -->
+        <div class="workspace-body">
+          <div class="table-wrap">
+            <table class="triage-table">
+              <thead>
+                <tr>
+                  <th>Aged Building (&ge;40 yrs)</th>
+                  <th>Blind Spot Corridor</th>
+                  <th>Age</th>
+                  <th>RiskScore</th>
+                  <th>Check-in Status</th>
+                  <th>Nearest Buddy</th>
+                </tr>
+              </thead>
+              <tbody id="triage-tbody"></tbody>
+            </table>
           </div>
 
           <!-- Slide-Over Building Detail Card -->
@@ -877,7 +975,7 @@
             <div class="drawer-header">
               <div>
                 <h4 id="d-bldg-name">Sha Tau Kok Old Bldg</h4>
-                <span style="font-size:0.7rem; color:var(--accent-coral); font-weight:700;" id="d-zone">North District Blind Spot</span>
+                <span style="font-size:0.7rem; color:var(--accent-coral); font-weight:700;" id="d-zone">North Border Blind Spot</span>
               </div>
               <button class="drawer-close" onclick="closeDrawer()" title="Close">&times;</button>
             </div>
@@ -886,7 +984,7 @@
             <div class="detail-row"><span>Resident ID</span><span id="d-res">HK-ND-0418 (Age 82)</span></div>
             <div class="detail-row"><span>Last Check-in</span><span id="d-checkin" style="color:var(--accent-coral);">26 hrs ago (Overdue)</span></div>
             <div class="detail-row" style="border-bottom:none;"><span>Assigned Buddy</span><span id="d-buddy">M. Chan (220m away)</span></div>
-            <button class="btn-route" style="width:100%; justify-content:center; margin-top:8px;" onclick="triggerSingleDispatch()">
+            <button class="btn-route" style="width:100%; justify-content:center; margin-top:9px;" onclick="triggerSingleDispatch()">
               Alert Assigned Care Buddy
             </button>
           </aside>
@@ -953,10 +1051,10 @@
 
             <div class="alert-item" id="alert-2">
               <div class="alert-top">
-                <span>Flat 2A, Kam Tin / Pat Heung Old House</span>
+                <span>Flat 2A, Pat Heung / Shek Kong House</span>
                 <span class="overdue-tag">29h Overdue</span>
               </div>
-              <div class="alert-meta">Resident #HK-YL-1109 (79y) · Bldg Age: 48 yrs · RiskScore: 0.554</div>
+              <div class="alert-meta">Resident #HK-YL-1109 (79y) · Bldg Age: 48 yrs · RiskScore: 0.531</div>
               <div class="alert-actions">
                 <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Emergency Contact Notified')">Notify Emergency Contact</button>
                 <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Care Team Dispatched')">Dispatch Care Team</button>
@@ -969,7 +1067,7 @@
                 <span>Rm 12, Mui Wo / South Lantau Tenement</span>
                 <span class="overdue-tag">25h Overdue</span>
               </div>
-              <div class="alert-meta">Resident #HK-IS-0892 (85y) · Bldg Age: 61 yrs · RiskScore: 0.558</div>
+              <div class="alert-meta">Resident #HK-IS-0892 (85y) · Bldg Age: 61 yrs · RiskScore: 0.562</div>
               <div class="alert-actions">
                 <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Emergency Contact Notified')">Notify Emergency Contact</button>
                 <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Care Team Dispatched')">Dispatch Care Team</button>
@@ -1040,11 +1138,11 @@
       <div class="form-group">
         <label>District / Priority STPUG Blind Spot</label>
         <select id="buddy-zone">
-          <option value="Sha Tau Kok / Ta Kwu Ling (North Border)">Sha Tau Kok / Ta Kwu Ling (North Border)</option>
-          <option value="Lok Ma Chau / San Tin Corridor">Lok Ma Chau / San Tin Corridor</option>
-          <option value="Pat Heung / Lam Tsuen Valley">Pat Heung / Lam Tsuen Valley</option>
-          <option value="South Lantau (Mui Wo / Pui O) & Tai O">South Lantau (Mui Wo / Pui O) &amp; Tai O</option>
+          <option value="North Border (Sha Tau Kok / Ta Kwu Ling)">North Border (Sha Tau Kok / Ta Kwu Ling)</option>
+          <option value="Central NT (Pat Heung / Lam Tsuen)">Central NT (Pat Heung / Lam Tsuen)</option>
           <option value="Tuen Mun West (Lung Kwu Tan)">Tuen Mun West (Lung Kwu Tan)</option>
+          <option value="South Lantau (Mui Wo / Pui O) & Tai O">South Lantau (Mui Wo / Pui O) &amp; Tai O</option>
+          <option value="Sai Kung Fringe & Southern District">Sai Kung Fringe &amp; Southern District</option>
         </select>
       </div>
       <div class="modal-footer">
@@ -1057,302 +1155,102 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // 1. Initialize Real Web GIS Map centered on Hong Kong (WGS84)
-    const map = L.map('gis-map', {
-      center: [22.385, 114.125],
-      zoom: 11,
-      minZoom: 10,
-      maxZoom: 17,
-      scrollWheelZoom: false
-    });
-
-    // Clean grayscale basemap matching the reference ArcGIS Pro layout
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO | STPUG_21C Blind Spot Analysis',
-      subdomains: 'abcd',
-      maxZoom: 19
-    }).addTo(map);
-
-    const layers = {
-      blindspots: L.layerGroup().addTo(map),
-      buildings: L.layerGroup().addTo(map),
-      facilities: L.layerGroup().addTo(map),
-      isochrones: L.layerGroup(),
-      route: L.layerGroup()
-    };
-
-    // 2. Exact 15 Priority Alert Blind Spot Zones matching the crimson polygons in user's ArcGIS map
-    const priorityBlindSpots = [
-      {
-        name: "Sha Tau Kok, Luk Keng & Yan Chau Tong (Northeast Border)",
-        riskScore: "0.576",
-        fill: "#67001F", // Deep burgundy (0.554 - 0.576)
-        bldgCount: 78,
-        coords: [[22.553, 114.198], [22.556, 114.275], [22.518, 114.298], [22.502, 114.235], [22.512, 114.185]]
-      },
-      {
-        name: "Ta Kwu Ling & Ping Che (North Border)",
-        riskScore: "0.548",
-        fill: "#A52A2A", // Brick crimson (0.524 - 0.553)
-        bldgCount: 64,
-        coords: [[22.552, 114.142], [22.553, 114.198], [22.512, 114.185], [22.505, 114.145]]
-      },
-      {
-        name: "Lok Ma Chau, San Tin & Mai Po Strip",
-        riskScore: "0.534",
-        fill: "#A52A2A",
-        bldgCount: 52,
-        coords: [[22.522, 114.055], [22.538, 114.115], [22.505, 114.135], [22.488, 114.075], [22.495, 114.042]]
-      },
-      {
-        name: "Kwu Tung / Sheung Shui North",
-        riskScore: "0.514",
-        fill: "#E0826D", // Salmon coral (0.501 - 0.523)
-        bldgCount: 38,
-        coords: [[22.525, 114.115], [22.535, 114.142], [22.505, 114.145], [22.505, 114.122]]
-      },
-      {
-        name: "Fanling South / Kau Lung Hang",
-        riskScore: "0.495",
-        fill: "#F4B8A8", // Pale peach (0.489 - 0.500)
-        bldgCount: 19,
-        coords: [[22.495, 114.145], [22.502, 114.182], [22.478, 114.175], [22.480, 114.142]]
-      },
-      {
-        name: "Pat Heung, Shek Kong & Tai Mo Shan North",
-        riskScore: "0.531",
-        fill: "#A52A2A",
-        bldgCount: 41,
-        coords: [[22.445, 114.085], [22.452, 114.128], [22.412, 114.118], [22.408, 114.078]]
-      },
-      {
-        name: "Lam Tsuen Valley (Central NT)",
-        riskScore: "0.496",
-        fill: "#F4B8A8",
-        bldgCount: 22,
-        coords: [[22.462, 114.122], [22.468, 114.155], [22.438, 114.152], [22.438, 114.122]]
-      },
-      {
-        name: "Ma On Shan South / Sai Kung West Foothills",
-        riskScore: "0.529",
-        fill: "#A52A2A",
-        bldgCount: 12,
-        coords: [[22.415, 114.212], [22.412, 114.238], [22.368, 114.235], [22.372, 114.208]]
-      },
-      {
-        name: "Lung Kwu Tan & Tap Shek Kok (Tuen Mun West Coast)",
-        riskScore: "0.556",
-        fill: "#67001F",
-        bldgCount: 14,
-        coords: [[22.418, 113.912], [22.432, 113.945], [22.392, 113.932], [22.385, 113.908]]
-      },
-      {
-        name: "Tuen Mun West Inland / Lam Tei Fringe",
-        riskScore: "0.508",
-        fill: "#E0826D",
-        bldgCount: 11,
-        coords: [[22.408, 113.932], [22.412, 113.968], [22.375, 113.962], [22.378, 113.928]]
-      },
-      {
-        name: "South Lantau (Mui Wo, Pui O & Chi Ma Wan)",
-        riskScore: "0.562",
-        fill: "#67001F",
-        bldgCount: 16,
-        coords: [[22.275, 113.965], [22.278, 114.015], [22.222, 114.008], [22.238, 113.952]]
-      },
-      {
-        name: "Tai O West (Lantau Western Tip)",
-        riskScore: "0.568",
-        fill: "#67001F",
-        bldgCount: 5,
-        coords: [[22.258, 113.848], [22.260, 113.868], [22.244, 113.866], [22.245, 113.846]]
-      },
-      {
-        name: "Southern District (Tai Tam / Stanley Fringe)",
-        riskScore: "0.504",
-        fill: "#E0826D",
-        bldgCount: 3,
-        coords: [[22.248, 114.212], [22.246, 114.236], [22.222, 114.232], [22.225, 114.210]]
-      }
+    // Dataset representing high-risk aged buildings (>=40 yrs) across the 15 priority alert blind spots
+    const riskBuildings = [
+      { id: 1, name: "Sha Tau Kok Old Bldg (Unit 4B)", corridor: "North Border", age: "54 yrs", year: 1972, score: "0.576", tier: "critical", status: "Overdue", checkin: "26 hrs ago (Overdue)", res: "HK-ND-0418 (82y)", buddy: "M. Chan (220m)" },
+      { id: 2, name: "Tai O Market St Aged Bldg", corridor: "South Lantau", age: "59 yrs", year: 1967, score: "0.568", tier: "critical", status: "Safe", checkin: "4 hrs ago (Safe)", res: "HK-IS-0915 (87y)", buddy: "P. Lau (210m)" },
+      { id: 3, name: "Mui Wo / Pui O Old Tenement", corridor: "South Lantau", age: "61 yrs", year: 1965, score: "0.562", tier: "critical", status: "Overdue", checkin: "25 hrs ago (Overdue)", res: "HK-IS-0892 (85y)", buddy: "H. Tam (150m)" },
+      { id: 4, name: "Luk Keng Stone Tenement", corridor: "North Border", age: "58 yrs", year: 1968, score: "0.576", tier: "critical", status: "Safe", checkin: "6 hrs ago (Safe)", res: "HK-ND-0603 (80y)", buddy: "W. Lam (410m)" },
+      { id: 5, name: "Lung Kwu Tan Coastal House", corridor: "Tuen Mun West", age: "53 yrs", year: 1973, score: "0.556", tier: "critical", status: "Pending", checkin: "15 hrs ago (Pending)", res: "HK-TM-0815 (84y)", buddy: "L. Leung (380m)" },
+      { id: 6, name: "Ta Kwu Ling Village House 14", corridor: "North Border", age: "49 yrs", year: 1977, score: "0.548", tier: "high", status: "Pending", checkin: "14 hrs ago (Pending)", res: "HK-ND-0512 (86y)", buddy: "T. Cheung (310m)" },
+      { id: 7, name: "San Tin Mai Po Old Terrace", corridor: "North Border", age: "52 yrs", year: 1974, score: "0.534", tier: "high", status: "Safe", checkin: "8 hrs ago (Safe)", res: "HK-YL-0912 (81y)", buddy: "K. Lau (280m)" },
+      { id: 8, name: "Pat Heung / Shek Kong House", corridor: "Central NT", age: "48 yrs", year: 1978, score: "0.531", tier: "high", status: "Overdue", checkin: "29 hrs ago (Overdue)", res: "HK-YL-1109 (79y)", buddy: "R. Ng (190m)" },
+      { id: 9, name: "Sai Kung West Foothill Bldg", corridor: "Sai Kung & South", age: "46 yrs", year: 1980, score: "0.529", tier: "high", status: "Safe", checkin: "7 hrs ago (Safe)", res: "HK-ST-0442 (78y)", buddy: "B. Ho (330m)" },
+      { id: 10, name: "Kwu Tung North Old House", corridor: "North Border", age: "47 yrs", year: 1979, score: "0.514", tier: "elevated", status: "Pending", checkin: "11 hrs ago (Pending)", res: "HK-ND-0721 (79y)", buddy: "E. Yeung (195m)" },
+      { id: 11, name: "Tai Tam / Stanley Old Terrace", corridor: "Sai Kung & South", age: "45 yrs", year: 1981, score: "0.504", tier: "elevated", status: "Safe", checkin: "9 hrs ago (Safe)", res: "HK-SO-0204 (81y)", buddy: "A. Kwok (290m)" },
+      { id: 12, name: "Lam Tsuen Fong Ma Po House", corridor: "Central NT", age: "50 yrs", year: 1976, score: "0.496", tier: "elevated", status: "Safe", checkin: "5 hrs ago (Safe)", res: "HK-TP-0318 (83y)", buddy: "C. Yip (260m)" }
     ];
 
-    priorityBlindSpots.forEach(z => {
-      const poly = L.polygon(z.coords, {
-        color: "#FFFFFF",
-        weight: 1.1,
-        fillColor: z.fill,
-        fillOpacity: 0.82
+    let selectedId = null;
+
+    function renderTable() {
+      const corridorVal = document.getElementById("filter-corridor").value;
+      const statusVal = document.getElementById("filter-status").value;
+      const searchVal = document.getElementById("search-bldg").value.toLowerCase().trim();
+      const tbody = document.getElementById("triage-tbody");
+
+      const filtered = riskBuildings.filter(b => {
+        const matchCorridor = corridorVal === "ALL" || b.corridor === corridorVal;
+        const matchStatus = statusVal === "ALL" || b.status === statusVal;
+        const matchSearch = !searchVal || b.name.toLowerCase().includes(searchVal) || b.res.toLowerCase().includes(searchVal);
+        return matchCorridor && matchStatus && matchSearch;
       });
-      poly.bindTooltip(
-        `<strong>${z.name}</strong><br/>RiskScore: <strong>${z.riskScore}</strong><br/>Aged Buildings (&ge;40 yrs): <strong>${z.bldgCount}</strong>`,
-        { sticky: true }
-      );
-      poly.addTo(layers.blindspots);
-    });
 
-    // 3. Yellow Aged-Building Risk Pins (>=40 yrs) positioned directly inside the crimson blind spots
-    const clickableRiskBuildings = [
-      { lat: 22.5465, lng: 114.2220, name: "Sha Tau Kok Old Bldg", zone: "Sha Tau Kok Border Blind Spot", age: "54 Years (1972)", score: "0.576 (Rank #1)", res: "HK-ND-0418 (Age 82)", checkin: "26 hrs ago (Overdue)", buddy: "M. Chan (220m away)" },
-      { lat: 22.5330, lng: 114.1680, name: "Ta Kwu Ling Village House 14", zone: "North Border Blind Spot", age: "49 Years (1977)", score: "0.548 (Rank #2)", res: "HK-ND-0512 (Age 86)", checkin: "14 hrs ago (Pending)", buddy: "T. Cheung (310m away)" },
-      { lat: 22.5215, lng: 114.1960, name: "Luk Keng Stone Tenement", zone: "Northeast Border Blind Spot", age: "58 Years (1968)", score: "0.576 (Rank #1)", res: "HK-ND-0603 (Age 80)", checkin: "6 hrs ago (Safe)", buddy: "W. Lam (410m away)" },
-      { lat: 22.5085, lng: 114.0820, name: "San Tin Mai Po Old Terrace", zone: "Lok Ma Chau / San Tin Corridor", age: "52 Years (1974)", score: "0.534 (Rank #4)", res: "HK-YL-0912 (Age 81)", checkin: "8 hrs ago (Safe)", buddy: "K. Lau (280m away)" },
-      { lat: 22.5180, lng: 114.1290, name: "Kwu Tung North Old House", zone: "Sheung Shui North Blind Spot", age: "47 Years (1979)", score: "0.514 (Rank #7)", res: "HK-ND-0721 (Age 79)", checkin: "11 hrs ago (Pending)", buddy: "E. Yeung (195m away)" },
-      { lat: 22.4320, lng: 114.0950, name: "Pat Heung / Shek Kong Old House", zone: "Central NT Blind Spot", age: "48 Years (1978)", score: "0.531 (Rank #5)", res: "HK-YL-1109 (Age 79)", checkin: "29 hrs ago (Overdue)", buddy: "R. Ng (190m away)" },
-      { lat: 22.4520, lng: 114.1380, name: "Lam Tsuen Fong Ma Po Tenement", zone: "Lam Tsuen Valley Blind Spot", age: "50 Years (1976)", score: "0.496 (Rank #11)", res: "HK-TP-0318 (Age 83)", checkin: "5 hrs ago (Safe)", buddy: "C. Yip (260m away)" },
-      { lat: 22.3920, lng: 114.2220, name: "Sai Kung West Foothill Village Bldg", zone: "Ma On Shan South Fringe", age: "46 Years (1980)", score: "0.529 (Rank #6)", res: "HK-ST-0442 (Age 78)", checkin: "7 hrs ago (Safe)", buddy: "B. Ho (330m away)" },
-      { lat: 22.3980, lng: 113.9240, name: "Lung Kwu Tan Old Coastal House", zone: "Tuen Mun West Blind Spot", age: "53 Years (1973)", score: "0.556 (Rank #3)", res: "HK-TM-0815 (Age 84)", checkin: "15 hrs ago (Pending)", buddy: "L. Leung (380m away)" },
-      { lat: 22.2640, lng: 113.9920, name: "Mui Wo / Pui O Old Tenement", zone: "South Lantau Blind Spot", age: "61 Years (1965)", score: "0.562 (Rank #2)", res: "HK-IS-0892 (Age 85)", checkin: "25 hrs ago (Overdue)", buddy: "H. Tam (150m away)" },
-      { lat: 22.2535, lng: 113.8615, name: "Tai O Market St Aged Bldg", zone: "Tai O West Blind Spot", age: "59 Years (1967)", score: "0.568 (Rank #2)", res: "HK-IS-0915 (Age 87)", checkin: "4 hrs ago (Safe)", buddy: "P. Lau (210m away)" },
-      { lat: 22.2340, lng: 114.2220, name: "Tai Tam / Stanley Old Terrace", zone: "Southern District Blind Spot", age: "45 Years (1981)", score: "0.504 (Rank #9)", res: "HK-SO-0204 (Age 81)", checkin: "9 hrs ago (Safe)", buddy: "A. Kwok (290m away)" }
-    ];
+      tbody.innerHTML = filtered.map(b => {
+        const riskClass = b.tier === "critical" ? "risk-critical" : (b.tier === "high" ? "risk-high" : "risk-elevated");
+        const statusClass = b.status === "Overdue" ? "cb-overdue" : (b.status === "Pending" ? "cb-pending" : "cb-safe");
+        const activeClass = b.id === selectedId ? "active-row" : "";
+        return `
+          <tr class="${activeClass}" onclick="openDrawerById(${b.id})">
+            <td><strong>${b.name}</strong><br/><span style="font-size:0.68rem; color:var(--text-secondary);">ID: ${b.res}</span></td>
+            <td>${b.corridor}</td>
+            <td>${b.age}</td>
+            <td><span class="risk-pill ${riskClass}">${b.score}</span></td>
+            <td><span class="checkin-badge ${statusClass}">${b.status}</span></td>
+            <td style="font-size:0.72rem; color:var(--text-secondary);">${b.buddy}</td>
+          </tr>
+        `;
+      }).join("");
+    }
 
-    // Dense yellow clusters replicating the exact 375 yellow aged-building distribution in user's map
-    const yellowClusterSeeds = [
-      // North border dense cluster (Lok Ma Chau -> Sheung Shui North -> Ta Kwu Ling -> Sha Tau Kok)
-      [22.502, 114.065], [22.515, 114.092], [22.526, 114.118], [22.518, 114.132],
-      [22.536, 114.148], [22.522, 114.156], [22.542, 114.165], [22.514, 114.172],
-      [22.532, 114.185], [22.548, 114.198], [22.538, 114.215], [22.546, 114.228],
-      // Fanling / Lam Tsuen / Pat Heung linear valley clusters
-      [22.488, 114.155], [22.456, 114.142], [22.444, 114.132], [22.435, 114.098], [22.424, 114.088],
-      // Tuen Mun West coast
-      [22.405, 113.922], [22.388, 113.935],
-      // South Lantau (Mui Wo / Pui O)
-      [22.266, 113.996], [22.256, 113.982], [22.252, 113.968]
-    ];
+    function selectCorridor(corridorName, boxEl) {
+      const select = document.getElementById("filter-corridor");
+      const alreadySelected = boxEl.classList.contains("selected");
+      document.querySelectorAll(".corridor-box").forEach(el => el.classList.remove("selected"));
 
-    yellowClusterSeeds.forEach(([lat, lng]) => {
-      for (let i = 0; i < 12; i++) {
-        const dLat = Math.sin(i * 1.4) * 0.0045;
-        const dLng = Math.cos(i * 1.8) * 0.0065;
-        L.circleMarker([lat + dLat, lng + dLng], {
-          radius: 3.4,
-          fillColor: "#FACC15",
-          color: "#854D0E",
-          weight: 0.7,
-          fillOpacity: 0.88
-        }).addTo(layers.buildings);
-      }
-    });
-
-    // Main interactive yellow building pins
-    clickableRiskBuildings.forEach(b => {
-      const marker = L.circleMarker([b.lat, b.lng], {
-        radius: 6.5,
-        fillColor: "#FACC15",
-        color: "#713F12",
-        weight: 1.8,
-        fillOpacity: 1
-      });
-      marker.bindTooltip(`<strong>${b.name}</strong><br/>Age: ${b.age} · Click for details`, { direction: 'top' });
-      marker.on('click', () => openDrawer(b));
-      marker.addTo(layers.buildings);
-    });
-
-    // 4. Elderly Centres & Hospitals (situated outside the blind spots, explaining low SNAI!)
-    const careFacilities = [
-      { lat: 22.5015, lng: 114.1285, name: "North District Hospital & Sheung Shui NEC" },
-      { lat: 22.4455, lng: 114.0225, name: "Yuen Long Town Elderly Centre" },
-      { lat: 22.4510, lng: 114.1680, name: "Tai Po Market Elderly Centre" },
-      { lat: 22.3920, lng: 113.9750, name: "Tuen Mun Hospital & Town NEC" },
-      { lat: 22.3820, lng: 114.1950, name: "Prince of Wales Hospital & Sha Tin NEC" },
-      { lat: 22.2810, lng: 114.1580, name: "Central & Western Elderly Support Centre" }
-    ];
-
-    const necIcon = L.divIcon({
-      className: '',
-      html: '<div class="facility-icon-box">+</div>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9]
-    });
-
-    careFacilities.forEach(f => {
-      L.marker([f.lat, f.lng], { icon: necIcon })
-        .bindTooltip(`<strong>${f.name}</strong>`, { direction: 'top' })
-        .addTo(layers.facilities);
-
-      // 15-Min Walk Isochrone showing the spatial gap between urban facilities and crimson blind spots
-      L.circle([f.lat, f.lng], {
-        radius: 950,
-        color: "#0D9488",
-        weight: 1.5,
-        dashArray: "4 4",
-        fillColor: "#0D9488",
-        fillOpacity: 0.16
-      }).addTo(layers.isochrones);
-    });
-
-    // 5. Optimized Social Worker Outreach Route along North Border Blind Spot
-    const routeCoords = [
-      [22.5015, 114.1285], // Start: Sheung Shui NEC
-      [22.5180, 114.1290], // Stop 1: Kwu Tung North
-      [22.5330, 114.1680], // Stop 2: Ta Kwu Ling
-      [22.5215, 114.1960], // Stop 3: Luk Keng
-      [22.5465, 114.2220]  // Stop 4: Sha Tau Kok Old Bldg
-    ];
-
-    L.polyline(routeCoords, {
-      color: "#1E3A4C",
-      weight: 4,
-      dashArray: "7 6"
-    }).addTo(layers.route);
-
-    routeCoords.slice(1).forEach((pt, idx) => {
-      const stopIcon = L.divIcon({
-        className: '',
-        html: `<div class="route-stop-badge">${idx + 1}</div>`,
-        iconSize: [22, 22],
-        iconAnchor: [11, 11]
-      });
-      L.marker(pt, { icon: stopIcon }).addTo(layers.route);
-    });
-
-    // Controls
-    function toggleGisLayer(btn) {
-      btn.classList.toggle("active");
-      const key = btn.getAttribute("data-layer");
-      if (btn.classList.contains("active")) {
-        map.addLayer(layers[key]);
+      if (alreadySelected) {
+        select.value = "ALL";
       } else {
-        map.removeLayer(layers[key]);
+        boxEl.classList.add("selected");
+        select.value = corridorName;
       }
+      renderTable();
+    }
+
+    function openDrawerById(id) {
+      const b = riskBuildings.find(item => item.id === id);
+      if (!b) return;
+      selectedId = id;
+      renderTable();
+
+      document.getElementById("d-bldg-name").textContent = b.name;
+      document.getElementById("d-zone").textContent = `${b.corridor} Blind Spot`;
+      document.getElementById("d-age").textContent = `${b.age} (${b.year})`;
+      document.getElementById("d-score").textContent = `${b.score} (Priority)`;
+      document.getElementById("d-res").textContent = b.res;
+      document.getElementById("d-checkin").textContent = b.checkin;
+      document.getElementById("d-checkin").style.color = b.status === "Overdue" ? "var(--accent-coral)" : (b.status === "Pending" ? "var(--accent-amber)" : "var(--accent-teal)");
+      document.getElementById("d-buddy").textContent = `${b.buddy} away`;
+      document.getElementById("detail-drawer").classList.add("open");
+    }
+
+    function closeDrawer() {
+      selectedId = null;
+      renderTable();
+      document.getElementById("detail-drawer").classList.remove("open");
     }
 
     let routeActive = false;
     function toggleOutreachRoute() {
       routeActive = !routeActive;
-      const banner = document.getElementById("route-banner");
+      const box = document.getElementById("route-box");
       const btn = document.getElementById("btn-plan-route");
-
+      box.classList.toggle("visible", routeActive);
+      btn.classList.toggle("active-route", routeActive);
+      btn.innerHTML = routeActive ? "<span>&#10005; Hide Outreach Route</span>" : "<span>&#10148; Plan Outreach Route</span>";
       if (routeActive) {
-        map.addLayer(layers.route);
-        map.flyTo([22.528, 114.178], 12, { duration: 0.8 });
-        banner.classList.add("visible");
-        btn.classList.add("active-route");
-        btn.innerHTML = "<span>&#10005; Hide Outreach Route</span>";
-        showToast("Optimized 4-stop outreach route generated for North Border Corridor.");
-      } else {
-        map.removeLayer(layers.route);
-        map.flyTo([22.385, 114.125], 11, { duration: 0.8 });
-        banner.classList.remove("visible");
-        btn.classList.remove("active-route");
-        btn.innerHTML = "<span>&#10148; Plan Outreach Route</span>";
+        showToast("Generated 4-stop priority outreach schedule for North Border Corridor.");
       }
-    }
-
-    function openDrawer(b) {
-      document.getElementById("d-bldg-name").textContent = b.name;
-      document.getElementById("d-zone").textContent = b.zone;
-      document.getElementById("d-age").textContent = b.age;
-      document.getElementById("d-score").textContent = b.score;
-      document.getElementById("d-res").textContent = b.res;
-      document.getElementById("d-checkin").textContent = b.checkin;
-      document.getElementById("d-checkin").style.color = b.checkin.includes("Overdue") ? "var(--accent-coral)" : "var(--accent-teal)";
-      document.getElementById("d-buddy").textContent = b.buddy;
-      document.getElementById("detail-drawer").classList.add("open");
-    }
-
-    function closeDrawer() {
-      document.getElementById("detail-drawer").classList.remove("open");
     }
 
     let overdueCount = 18;
@@ -1411,6 +1309,9 @@
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 3000);
     }
+
+    // Initialize table on load
+    renderTable();
   </script>
 </body>
 </html>
