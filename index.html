@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Behind Every Door — Solo-Living Elderly Safety & Support Dashboard</title>
+  <style>
+    :root {
+      /* Harmonized with StoryMap (#EFECE2 cream & #1B2421 deep charcoal-teal) with crisp dashboard contrast */
+      --bg-canvas: #E5E0D3;
+      --bg-card: #FCFBF8;
+      --bg-subcard: #F4F1E8;
+      --border-subtle: #D4CEC0;
+      --text-primary: #1B2624;
+      --text-secondary: #52605D;
+      --accent-navy: #1E3A4C;
+      --accent-teal: #0D9488;
+      --accent-teal-bg: #E6F4F1;
+      --accent-amber: #D97706;
+      --accent-amber-bg: #FEF5E6;
+      --accent-coral: #C93338;
+      --accent-coral-bg: #FDECEC;
+      --shadow-card: 0 2px 8px rgba(27, 38, 36, 0.06);
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .dashboard-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header Bar */
+    .top-header {
+      background: #1B2624;
+      color: #F7F5EE;
+      padding: 14px 20px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-title-group h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FAF8F2;
+    }
+
+    .header-title-group p {
+      font-size: 0.8rem;
+      color: #B8C4C0;
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13, 148, 136, 0.2);
+      border: 1px solid rgba(13, 148, 136, 0.5);
+      color: #6EE7B7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      50% { transform: scale(1.35); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+
+    /* Top KPI Summary Bar (4 Cards) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card.alert-highlight {
+      background: linear-gradient(180deg, #FFF7F7 0%, #FCFBF8 100%);
+      border-color: rgba(201, 51, 56, 0.45);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      color: var(--text-primary);
+    }
+
+    .kpi-card.alert-highlight .kpi-value {
+      color: var(--accent-coral);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .badge-pulse {
+      background: var(--accent-coral);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      animation: pulse 1.6s infinite;
+    }
+
+    /* Main Bento Layout: Left 60% Map, Right 40% Stacked Panels */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-subcard);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Map Controls & Container */
+    .map-toolbar {
+      padding: 10px 14px;
+      background: #F8F6F0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-chip.active {
+      background: var(--accent-navy);
+      color: #fff;
+      border-color: var(--accent-navy);
+    }
+
+    .btn-route {
+      background: var(--accent-teal);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-route:hover {
+      background: #0F766E;
+    }
+
+    .btn-route.active-route {
+      background: var(--accent-amber);
+    }
+
+    .map-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 455px;
+      background: #DDE5E7;
+      overflow: hidden;
+    }
+
+    svg#hk-map {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .zone-poly {
+      stroke: #FAF8F2;
+      stroke-width: 1.2;
+      transition: opacity 0.2s;
+    }
+
+    .zone-poly:hover {
+      opacity: 0.85;
+    }
+
+    .risk-pin {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .risk-pin:hover {
+      stroke: #1B2624;
+      stroke-width: 2;
+    }
+
+    /* Map Legend Overlay */
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(252, 251, 248, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 0.7rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .legend-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+      color: var(--text-secondary);
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Slide-over Building Detail Card */
+    .detail-drawer {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 270px;
+      background: rgba(252, 251, 248, 0.98);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(27, 38, 36, 0.16);
+      transform: translateX(115%);
+      transition: transform 0.25s ease;
+      z-index: 10;
+    }
+
+    .detail-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+    }
+
+    .drawer-header h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      line-height: 1;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed #E5E0D3;
+    }
+
+    .detail-row span:first-child {
+      color: var(--text-secondary);
+    }
+
+    .detail-row span:last-child {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Route Banner */
+    .route-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #1B2624;
+      color: #FAF8F2;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.74rem;
+      display: none;
+      max-width: 320px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .route-banner.visible {
+      display: block;
+    }
+
+    /* Right Column Stack */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Check-in Donut + Stats */
+    .checkin-overview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .donut-center small {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .checkin-stats {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.76rem;
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Alert Feed */
+    .alert-feed {
+      padding: 10px 14px;
+      max-height: 215px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .alert-item {
+      background: var(--accent-coral-bg);
+      border: 1px solid rgba(201, 51, 56, 0.28);
+      border-left: 4px solid var(--accent-coral);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+    }
+
+    .alert-item.resolved {
+      background: var(--accent-teal-bg);
+      border-color: rgba(13, 148, 136, 0.3);
+      border-left-color: var(--accent-teal);
+    }
+
+    .alert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .overdue-tag {
+      background: var(--accent-coral);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .alert-item.resolved .overdue-tag {
+      background: var(--accent-teal);
+    }
+
+    .alert-meta {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .alert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .btn-xs {
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-xs:hover {
+      background: var(--accent-navy);
+      color: #fff;
+      border-color: var(--accent-navy);
+    }
+
+    /* Community Mutual-Aid Bottom Card */
+    .buddy-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .buddy-cta {
+      background: var(--bg-subcard);
+      border: 1px dashed var(--accent-teal);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .buddy-cta-text h5 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .buddy-cta-text p {
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-buddy {
+      background: var(--accent-navy);
+      color: #fff;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-buddy:hover {
+      background: #142836;
+    }
+
+    .dispatch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dispatch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    .dispatch-info strong {
+      display: block;
+      color: var(--text-primary);
+    }
+
+    .dispatch-info span {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+    }
+
+    .status-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-enroute {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    .tag-safe {
+      background: var(--accent-teal-bg);
+      color: var(--accent-teal);
+    }
+
+    .tag-medical {
+      background: var(--accent-coral-bg);
+      color: var(--accent-coral);
+    }
+
+    /* Simple Modal for Registering as Care Buddy */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 38, 36, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .modal-box h4 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-box p {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: #fff;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #1B2624;
+      color: #FAF8F2;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-viewport {
+        min-height: 380px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-title-group">
+        <h1>Light Behind Every Door: Solo-Living Elderly Safety &amp; Support Dashboard</h1>
+        <p>Spatial Early-Warning &amp; Proactive Outreach Console for Hong Kong District Care Teams &amp; NGOs</p>
+      </div>
+      <div class="header-meta">
+        <span class="live-pill"><span class="live-dot"></span> Live Monitoring Prototype</span>
+        <span style="color:#D4CEC0;">211 STPUGs · 2026 Spatial Model</span>
+      </div>
+    </header>
+
+    <!-- 1. Top KPI Summary Bar (4 Cards) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Priority Alert Blind Spots</div>
+        <div class="kpi-value">15 Zones / 375 Bldgs</div>
+        <div class="kpi-sub">High EVI – Low SNAI + Aged Buildings (&ge;40 yrs)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Daily Check-in Rate</div>
+        <div class="kpi-value" style="color: var(--accent-teal);" id="kpi-checkin-rate">94.7%</div>
+        <div class="kpi-sub" id="kpi-checkin-sub">1,420 / 1,500 Enrolled Seniors Checked In</div>
+      </div>
+
+      <div class="kpi-card alert-highlight">
+        <div class="kpi-label">
+          <span>Overdue Check-in Alerts (&gt;24h)</span>
+          <span class="badge-pulse">ACTION NEEDED</span>
+        </div>
+        <div class="kpi-value" id="kpi-overdue-count">18 Active Alerts</div>
+        <div class="kpi-sub">Immediate Care Team / Buddy dispatch required</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Active Community Care Buddies</div>
+        <div class="kpi-value" style="color: var(--accent-navy);" id="kpi-buddy-count">312 Online</div>
+        <div class="kpi-sub">Verified neighbors &amp; volunteers within 500m radius</div>
+      </div>
+    </section>
+
+    <!-- Main 3-Panel Bento Grid -->
+    <main class="main-grid">
+      <!-- 2. Left/Center Main Panel: Interactive Care & Risk Map (60% width) -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Interactive Care &amp; Spatial Risk Map (Hong Kong STPUGs)</div>
+            <div class="panel-subtitle">Click any aged-building risk pin to inspect resident check-in status &amp; assigned Care Buddy</div>
+          </div>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="layer-toggles">
+            <button class="toggle-chip active" data-layer="layer-quadrants" onclick="toggleLayer(this)">Risk Quadrants</button>
+            <button class="toggle-chip active" data-layer="layer-buildings" onclick="toggleLayer(this)">375 Aged Buildings</button>
+            <button class="toggle-chip active" data-layer="layer-facilities" onclick="toggleLayer(this)">Elderly Centres &amp; Hospitals</button>
+            <button class="toggle-chip" data-layer="layer-isochrones" onclick="toggleLayer(this)">15-Min Walk Isochrones</button>
+          </div>
+          <button class="btn-route" id="btn-plan-route" onclick="toggleOutreachRoute()">
+            <span>&#10148; Plan Outreach Route</span>
+          </button>
+        </div>
+
+        <div class="map-viewport">
+          <!-- Route Optimizer Banner -->
+          <div class="route-banner" id="route-banner">
+            <strong>Optimized Social Worker Route (North District Cluster)</strong><br />
+            4 Stops · Total Walk: <strong>28 mins (1.6 km)</strong> · Est. Visit Window: 1.5 hrs
+          </div>
+
+          <!-- Stylized Interactive Hong Kong STPUG Vector Map -->
+          <svg id="hk-map" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="grid-bg" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#CED8DA" stroke-width="0.6" />
+              </pattern>
+            </defs>
+            <rect width="800" height="500" fill="url(#grid-bg)" />
+
+            <!-- Subtle Geographic Water/Land Context Labels -->
+            <text x="640" y="455" fill="#7D9094" font-size="11" font-weight="600">SOUTH CHINA SEA</text>
+            <text x="395" y="348" fill="#5D747A" font-size="10" font-weight="700">Victoria Harbour</text>
+
+            <!-- Layer 1: STPUG Risk Quadrants -->
+            <g id="layer-quadrants">
+              <!-- New Territories North & Northeast (High EVI - Low SNAI: Alert Blind Spot) -->
+              <polygon class="zone-poly" points="350,45 480,35 550,65 535,120 440,125 360,105" fill="#F2D16B" />
+              <text x="415" y="82" fill="#4A3B10" font-size="10" font-weight="700">North / Sha Tau Kok</text>
+
+              <!-- Yuen Long / Tin Shui Wai / Lau Fau Shan (High EVI - Low SNAI) -->
+              <polygon class="zone-poly" points="165,95 275,75 350,105 330,185 215,195 155,155" fill="#F2D16B" />
+              <text x="210" y="138" fill="#4A3B10" font-size="10" font-weight="700">Yuen Long Rural</text>
+
+              <!-- Tuen Mun & West NT (Mixed High EVI - Low SNAI & Low-Low) -->
+              <polygon class="zone-poly" points="135,165 215,195 235,260 155,265 125,215" fill="#E88378" />
+              <text x="150" y="225" fill="#4D1914" font-size="10" font-weight="700">Tuen Mun</text>
+
+              <!-- Central NT / Tai Po / Sha Tin (High EVI - High SNAI & High-Low) -->
+              <polygon class="zone-poly" points="350,105 440,125 510,165 480,235 385,220 330,185" fill="#74B9AD" />
+              <text x="395" y="175" fill="#123832" font-size="10" font-weight="700">Tai Po / Sha Tin</text>
+
+              <!-- Sai Kung / Clearwater Bay (Low EVI - Low SNAI) -->
+              <polygon class="zone-poly" points="535,120 655,135 675,245 575,285 510,235 480,165" fill="#E88378" />
+              <text x="565" y="205" fill="#4D1914" font-size="10" font-weight="700">Sai Kung</text>
+
+              <!-- Tsuen Wan / Kwai Tsing (High EVI - High SNAI) -->
+              <polygon class="zone-poly" points="235,215 330,185 385,220 375,285 285,285" fill="#74B9AD" />
+              <text x="290" y="248" fill="#123832" font-size="10" font-weight="700">Kwai Tsing</text>
+
+              <!-- Kowloon Core: Sham Shui Po, Wong Tai Sin, Kwun Tong (High EVI - High SNAI) -->
+              <polygon class="zone-poly" points="375,255 480,235 520,295 450,335 375,325" fill="#5CA498" />
+              <text x="415" y="292" fill="#0D2B26" font-size="11" font-weight="800">Kowloon Old Districts</text>
+
+              <!-- Hong Kong Island North & East (Low-High & High-High) -->
+              <polygon class="zone-poly" points="365,360 495,355 525,395 455,410 365,395" fill="#9E9AC8" />
+              <text x="405" y="385" fill="#232042" font-size="10" font-weight="700">HK Island North</text>
+
+              <!-- Hong Kong Island South (High EVI - Low SNAI / Low-Low) -->
+              <polygon class="zone-poly" points="375,395 455,410 515,435 435,455 375,430" fill="#F2D16B" />
+              <text x="415" y="432" fill="#4A3B10" font-size="10" font-weight="700">Southern District</text>
+
+              <!-- Lantau Island (High EVI - Low SNAI in South Lantau) -->
+              <polygon class="zone-poly" points="75,335 215,305 245,355 195,415 85,405 60,365" fill="#F2D16B" />
+              <text x="115" y="368" fill="#4A3B10" font-size="10" font-weight="700">South Lantau / Tai O</text>
+            </g>
+
+            <!-- Layer 4: 15-Min Walk Isochrones (Hidden by default, toggleable) -->
+            <g id="layer-isochrones" style="display: none;">
+              <circle cx="430" cy="290" r="52" fill="rgba(13, 148, 136, 0.22)" stroke="#0D9488" stroke-dasharray="4 3" stroke-width="1.5" />
+              <circle cx="435" cy="380" r="42" fill="rgba(13, 148, 136, 0.22)" stroke="#0D9488" stroke-dasharray="4 3" stroke-width="1.5" />
+              <circle cx="420" cy="175" r="38" fill="rgba(13, 148, 136, 0.22)" stroke="#0D9488" stroke-dasharray="4 3" stroke-width="1.5" />
+              <circle cx="265" cy="145" r="32" fill="rgba(13, 148, 136, 0.22)" stroke="#0D9488" stroke-dasharray="4 3" stroke-width="1.5" />
+              <circle cx="180" cy="220" r="30" fill="rgba(13, 148, 136, 0.22)" stroke="#0D9488" stroke-dasharray="4 3" stroke-width="1.5" />
+            </g>
+
+            <!-- Layer 3: Elderly Centres & Hospitals -->
+            <g id="layer-facilities">
+              <rect x="424" y="284" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+              <rect x="458" y="272" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+              <rect x="430" y="374" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+              <rect x="415" y="170" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+              <rect x="315" y="242" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+              <rect x="260" y="140" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+              <rect x="175" y="215" width="11" height="11" rx="2" fill="#1E3A4C" stroke="#fff" stroke-width="1.5" />
+            </g>
+
+            <!-- Optimized Outreach Route Overlay (Hidden until button clicked) -->
+            <g id="layer-outreach-route" style="display: none;">
+              <polyline points="415,175 402,95 455,68 505,82" fill="none" stroke="#1E3A4C" stroke-width="3.2" stroke-dasharray="6 4" />
+              <circle cx="402" cy="95" r="11" fill="#1E3A4C" />
+              <text x="398" y="99" fill="#fff" font-size="10" font-weight="700">1</text>
+              <circle cx="455" cy="68" r="11" fill="#1E3A4C" />
+              <text x="451" y="72" fill="#fff" font-size="10" font-weight="700">2</text>
+              <circle cx="505" cy="82" r="11" fill="#1E3A4C" />
+              <text x="501" y="86" fill="#fff" font-size="10" font-weight="700">3</text>
+            </g>
+
+            <!-- Layer 2: Clickable Aged-Building Risk Pins (Representing the 375 High-Risk Aged Buildings) -->
+            <g id="layer-buildings"></g>
+          </svg>
+
+          <!-- Legend -->
+          <div class="map-legend">
+            <div class="legend-title">Spatial Risk Quadrants &amp; Pins</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#F2D16B;"></span> High EVI – Low SNAI (Alert Blind Spot)</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#5CA498;"></span> High EVI – High SNAI (Outreach Priority)</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#E88378;"></span> Low EVI – Low SNAI (Facility Gap)</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#9E9AC8;"></span> Low EVI – High SNAI (Relatively Stable)</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#C93338; border-radius:50%;"></span> Aged Building Pin (&ge;40 yrs, Clickable)</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#1E3A4C;"></span> Elderly Centre / Hospital</div>
+          </div>
+
+          <!-- Slide-Over Building Detail Card -->
+          <aside class="detail-drawer" id="detail-drawer">
+            <div class="drawer-header">
+              <div>
+                <h4 id="d-bldg-name">Sha Tau Kok Old Bldg</h4>
+                <span style="font-size:0.7rem; color:var(--accent-coral); font-weight:700;" id="d-zone">STPUG: North District (Blind Spot)</span>
+              </div>
+              <button class="drawer-close" onclick="closeDrawer()" title="Close">&times;</button>
+            </div>
+            <div class="detail-row"><span>Building Age</span><span id="d-age">54 Years (1972)</span></div>
+            <div class="detail-row"><span>STPUG RiskScore</span><span id="d-score" style="color:var(--accent-coral);">0.576 (Top 1%)</span></div>
+            <div class="detail-row"><span>Resident ID</span><span id="d-res">HK-ND-0418 (Age 82)</span></div>
+            <div class="detail-row"><span>Last Check-in</span><span id="d-checkin" style="color:var(--accent-coral);">26 hrs ago (Overdue)</span></div>
+            <div class="detail-row" style="border-bottom:none;"><span>Assigned Buddy</span><span id="d-buddy">M. Chan (220m away)</span></div>
+            <button class="btn-route" style="width:100%; justify-content:center; margin-top:8px;" onclick="triggerSingleDispatch()">
+              Alert Assigned Care Buddy
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Right Column Stack (40% width) -->
+      <div class="right-stack">
+        <!-- 3. Right Panel Top: Safe Check-in Monitor -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Safe Check-in Monitor</div>
+              <div class="panel-subtitle">Automated daily wellness &amp; smart-meter check-in feed</div>
+            </div>
+          </div>
+
+          <div class="checkin-overview">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 36 36" width="92" height="92">
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#E5E0D3" stroke-width="3.6" />
+                <!-- Checked-in 94.7% -->
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#0D9488" stroke-width="3.6"
+                  stroke-dasharray="94.7 100" stroke-dashoffset="25" />
+                <!-- Pending 4.1% -->
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#D97706" stroke-width="3.6"
+                  stroke-dasharray="4.1 100" stroke-dashoffset="-69.7" />
+                <!-- Overdue 1.2% -->
+                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#C93338" stroke-width="3.6"
+                  stroke-dasharray="1.2 100" stroke-dashoffset="-73.8" />
+              </svg>
+              <div class="donut-center">
+                94.7%
+                <small>Safe</small>
+              </div>
+            </div>
+
+            <div class="checkin-stats">
+              <div class="stat-line">
+                <span class="dot-label"><span class="dot" style="background:var(--accent-teal);"></span> Checked In Today</span>
+                <strong>1,420 (94.7%)</strong>
+              </div>
+              <div class="stat-line">
+                <span class="dot-label"><span class="dot" style="background:var(--accent-amber);"></span> Pending Window</span>
+                <strong>62 (4.1%)</strong>
+              </div>
+              <div class="stat-line">
+                <span class="dot-label"><span class="dot" style="background:var(--accent-coral);"></span> Overdue (&gt;24h)</span>
+                <strong style="color:var(--accent-coral);" id="stat-overdue-num">18 (1.2%)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-feed" id="alert-feed">
+            <!-- Alert Item 1 -->
+            <div class="alert-item" id="alert-1">
+              <div class="alert-top">
+                <span>Unit 4B, Sha Tau Kok Old Bldg</span>
+                <span class="overdue-tag">26h Overdue</span>
+              </div>
+              <div class="alert-meta">Resident #HK-ND-0418 (82y) · Bldg Age: 54 yrs · RiskScore: 0.576</div>
+              <div class="alert-actions">
+                <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Emergency Contact Notified')">Notify Emergency Contact</button>
+                <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Care Team Dispatched')">Dispatch Care Team</button>
+                <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
+              </div>
+            </div>
+
+            <!-- Alert Item 2 -->
+            <div class="alert-item" id="alert-2">
+              <div class="alert-top">
+                <span>Flat 2A, Kam Tin Wing On House</span>
+                <span class="overdue-tag">29h Overdue</span>
+              </div>
+              <div class="alert-meta">Resident #HK-YL-1109 (79y) · Bldg Age: 48 yrs · RiskScore: 0.554</div>
+              <div class="alert-actions">
+                <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Emergency Contact Notified')">Notify Emergency Contact</button>
+                <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Care Team Dispatched')">Dispatch Care Team</button>
+                <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
+              </div>
+            </div>
+
+            <!-- Alert Item 3 -->
+            <div class="alert-item" id="alert-3">
+              <div class="alert-top">
+                <span>Rm 12, Tai O Market St Tenement</span>
+                <span class="overdue-tag">25h Overdue</span>
+              </div>
+              <div class="alert-meta">Resident #HK-IS-0892 (85y) · Bldg Age: 61 yrs · RiskScore: 0.568</div>
+              <div class="alert-actions">
+                <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Emergency Contact Notified')">Notify Emergency Contact</button>
+                <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Care Team Dispatched')">Dispatch Care Team</button>
+                <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Right Panel Bottom: Community Mutual-Aid Network -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Community Mutual-Aid Network</div>
+              <div class="panel-subtitle">500m micro-neighborhood Care Buddy matching &amp; live visit log</div>
+            </div>
+          </div>
+
+          <div class="buddy-body">
+            <div class="buddy-cta">
+              <div class="buddy-cta-text">
+                <h5>Become a Neighborhood Care Buddy</h5>
+                <p>Receive proximity alerts within 500m to check on solo seniors.</p>
+              </div>
+              <button class="btn-buddy" onclick="openModal()">+ Register as Care Buddy</button>
+            </div>
+
+            <div class="dispatch-list" id="dispatch-list">
+              <div class="dispatch-row">
+                <div class="dispatch-info">
+                  <strong>Buddy #B-104 (M. Chan · 220m away)</strong>
+                  <span>Responding to Sha Tau Kok Old Bldg (Unit 4B)</span>
+                </div>
+                <span class="status-tag tag-enroute">En Route</span>
+              </div>
+
+              <div class="dispatch-row">
+                <div class="dispatch-info">
+                  <strong>Buddy #B-089 (S. Wong · 140m away)</strong>
+                  <span>Checked Kwai Shing East Block 3 (Flat 1104)</span>
+                </div>
+                <span class="status-tag tag-safe">Visited - Safe</span>
+              </div>
+
+              <div class="dispatch-row">
+                <div class="dispatch-info">
+                  <strong>Care Team #CT-07 (L. Leung · 380m away)</strong>
+                  <span>Checked Shek Kip Mei Estate House 19</span>
+                </div>
+                <span class="status-tag tag-medical">Needs Medical Follow-up</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Register Care Buddy Modal -->
+  <div class="modal-backdrop" id="buddy-modal">
+    <div class="modal-box">
+      <h4>Register as Community Care Buddy</h4>
+      <p>Join the 500m neighborhood rapid-response network to support solo-living older adults.</p>
+      <div class="form-group">
+        <label>Volunteer Name / Alias</label>
+        <input type="text" id="buddy-name" placeholder="e.g., K. Ho" />
+      </div>
+      <div class="form-group">
+        <label>District / Priority STPUG Zone</label>
+        <select id="buddy-zone">
+          <option value="North District (Sha Tau Kok / Ta Kwu Ling)">North District (Sha Tau Kok / Ta Kwu Ling)</option>
+          <option value="Yuen Long / Kam Tin Rural">Yuen Long / Kam Tin Rural</option>
+          <option value="South Lantau / Tai O">South Lantau / Tai O</option>
+          <option value="Sham Shui Po / Kwai Tsing">Sham Shui Po / Kwai Tsing</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-xs" onclick="closeModal()">Cancel</button>
+        <button class="btn-buddy" onclick="submitBuddy()">Confirm Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Sample clickable high-risk aged buildings representing the 375 aged buildings across the 15 priority blind spots
+    const sampleBuildings = [
+      { id: 1, x: 402, y: 95, name: "Sha Tau Kok Old Bldg", zone: "North District (Alert Blind Spot)", age: "54 Years (1972)", score: "0.576 (Rank #1)", res: "HK-ND-0418 (Age 82)", checkin: "26 hrs ago (Overdue)", buddy: "M. Chan (220m away)" },
+      { id: 2, x: 455, y: 68, name: "Ta Kwu Ling Village House 14", zone: "North District (Alert Blind Spot)", age: "49 Years (1977)", score: "0.569 (Rank #2)", res: "HK-ND-0512 (Age 86)", checkin: "14 hrs ago (Pending)", buddy: "T. Cheung (310m away)" },
+      { id: 3, x: 505, y: 82, name: "Luk Keng Stone Tenement", zone: "Northeast NT (Alert Blind Spot)", age: "58 Years (1968)", score: "0.562 (Rank #3)", res: "HK-ND-0603 (Age 80)", checkin: "6 hrs ago (Safe)", buddy: "W. Lam (410m away)" },
+      { id: 4, x: 235, y: 128, name: "Kam Tin Wing On House", zone: "Yuen Long Rural (Alert Blind Spot)", age: "48 Years (1978)", score: "0.554 (Rank #4)", res: "HK-YL-1109 (Age 79)", checkin: "29 hrs ago (Overdue)", buddy: "R. Ng (190m away)" },
+      { id: 5, x: 195, y: 152, name: "Lau Fau Shan Main St Bldg", zone: "Yuen Long Coast (Alert Blind Spot)", age: "51 Years (1975)", score: "0.548 (Rank #6)", res: "HK-YL-1184 (Age 84)", checkin: "4 hrs ago (Safe)", buddy: "C. Yip (260m away)" },
+      { id: 6, x: 105, y: 378, name: "Tai O Market St Tenement", zone: "South Lantau (Alert Blind Spot)", age: "61 Years (1965)", score: "0.568 (Rank #3)", res: "HK-IS-0892 (Age 85)", checkin: "25 hrs ago (Overdue)", buddy: "H. Tam (150m away)" },
+      { id: 7, x: 165, y: 355, name: "Mui Wo Ferry Old Mansions", zone: "South Lantau (Alert Blind Spot)", age: "46 Years (1980)", score: "0.537 (Rank #8)", res: "HK-IS-0915 (Age 77)", checkin: "9 hrs ago (Safe)", buddy: "P. Lau (340m away)" },
+      { id: 8, x: 418, y: 428, name: "Shek O Village Old Terrace", zone: "Southern District (Alert Blind Spot)", age: "52 Years (1974)", score: "0.516 (Rank #12)", res: "HK-SO-0204 (Age 81)", checkin: "11 hrs ago (Safe)", buddy: "A. Kwok (290m away)" },
+      { id: 9, x: 405, y: 278, name: "Sham Shui Po Tonkin Tenement", zone: "Kowloon Core (High EVI-High SNAI)", age: "57 Years (1969)", score: "0.489 (Outreach)", res: "HK-KL-2201 (Age 83)", checkin: "5 hrs ago (Safe)", buddy: "S. Wong (110m away)" },
+      { id: 10, x: 468, y: 302, name: "Ngau Tau Kok Lower Block", zone: "Kowloon East (High EVI-High SNAI)", age: "45 Years (1981)", score: "0.482 (Outreach)", res: "HK-KL-2390 (Age 78)", checkin: "8 hrs ago (Safe)", buddy: "J. Tse (180m away)" }
+    ];
+
+    // Populate Map Pins (Core clickable pins + background cluster dots representing 375 aged buildings)
+    const buildingsLayer = document.getElementById("layer-buildings");
+
+    // Subtle cluster dots around the 15 priority blind spots
+    const clusterCenters = [
+      [402, 95], [455, 68], [505, 82], [235, 128], [195, 152], [105, 378], [165, 355], [418, 428]
+    ];
+    clusterCenters.forEach(([cx, cy]) => {
+      for (let i = 0; i < 14; i++) {
+        const angle = (i / 14) * Math.PI * 2;
+        const dist = 6 + (i % 4) * 5;
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", cx + Math.cos(angle) * dist);
+        dot.setAttribute("cy", cy + Math.sin(angle) * dist * 0.75);
+        dot.setAttribute("r", "2.3");
+        dot.setAttribute("fill", "#C93338");
+        dot.setAttribute("opacity", "0.55");
+        buildingsLayer.appendChild(dot);
+      }
+    });
+
+    // Interactive main pins
+    sampleBuildings.forEach((b) => {
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", b.x);
+      circle.setAttribute("cy", b.y);
+      circle.setAttribute("r", "6");
+      circle.setAttribute("fill", b.checkin.includes("Overdue") ? "#C93338" : "#D97706");
+      circle.setAttribute("stroke", "#FFFFFF");
+      circle.setAttribute("stroke-width", "1.6");
+      circle.classList.add("risk-pin");
+      circle.addEventListener("click", () => openDrawer(b));
+      buildingsLayer.appendChild(circle);
+    });
+
+    function openDrawer(b) {
+      document.getElementById("d-bldg-name").textContent = b.name;
+      document.getElementById("d-zone").textContent = b.zone;
+      document.getElementById("d-age").textContent = b.age;
+      document.getElementById("d-score").textContent = b.score;
+      document.getElementById("d-res").textContent = b.res;
+      document.getElementById("d-checkin").textContent = b.checkin;
+      document.getElementById("d-checkin").style.color = b.checkin.includes("Overdue") ? "var(--accent-coral)" : "var(--accent-teal)";
+      document.getElementById("d-buddy").textContent = b.buddy;
+      document.getElementById("detail-drawer").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("detail-drawer").classList.remove("open");
+    }
+
+    function toggleLayer(btn) {
+      btn.classList.toggle("active");
+      const layerId = btn.getAttribute("data-layer");
+      const el = document.getElementById(layerId);
+      if (el) {
+        el.style.display = btn.classList.contains("active") ? "block" : "none";
+      }
+    }
+
+    let routeActive = false;
+    function toggleOutreachRoute() {
+      routeActive = !routeActive;
+      const routeLayer = document.getElementById("layer-outreach-route");
+      const banner = document.getElementById("route-banner");
+      const btn = document.getElementById("btn-plan-route");
+      routeLayer.style.display = routeActive ? "block" : "none";
+      banner.classList.toggle("visible", routeActive);
+      btn.classList.toggle("active-route", routeActive);
+      btn.innerHTML = routeActive ? "<span>&#10005; Hide Outreach Route</span>" : "<span>&#10148; Plan Outreach Route</span>";
+      if (routeActive) {
+        showToast("Optimized 4-stop walking visit route generated for North District.");
+      }
+    }
+
+    let overdueCount = 18;
+    function handleAlertAction(alertId, actionText) {
+      const card = document.getElementById(alertId);
+      if (!card.classList.contains("resolved")) {
+        card.classList.add("resolved");
+        const tag = card.querySelector(".overdue-tag");
+        tag.textContent = actionText;
+        overdueCount = Math.max(0, overdueCount - 1);
+        document.getElementById("kpi-overdue-count").textContent = `${overdueCount} Active Alerts`;
+        document.getElementById("stat-overdue-num").textContent = `${overdueCount} (1.1%)`;
+      }
+      showToast(`Action triggered: ${actionText}`);
+    }
+
+    function triggerSingleDispatch() {
+      const bldg = document.getElementById("d-bldg-name").textContent;
+      const buddy = document.getElementById("d-buddy").textContent;
+      showToast(`Alert dispatched to ${buddy} for ${bldg}.`);
+    }
+
+    let buddyCount = 312;
+    function openModal() {
+      document.getElementById("buddy-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("buddy-modal").classList.remove("open");
+    }
+
+    function submitBuddy() {
+      const name = document.getElementById("buddy-name").value.trim() || "New Volunteer";
+      const zone = document.getElementById("buddy-zone").value;
+      buddyCount += 1;
+      document.getElementById("kpi-buddy-count").textContent = `${buddyCount} Online`;
+
+      const list = document.getElementById("dispatch-list");
+      const row = document.createElement("div");
+      row.className = "dispatch-row";
+      row.innerHTML = `
+        <div class="dispatch-info">
+          <strong>Buddy #B-${buddyCount} (${name} · Active)</strong>
+          <span>Standby in ${zone} (500m radius)</span>
+        </div>
+        <span class="status-tag tag-safe">Registered</span>
+      `;
+      list.prepend(row);
+      closeModal();
+      showToast(`Welcome, ${name}! Registered as Care Buddy in ${zone}.`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>
