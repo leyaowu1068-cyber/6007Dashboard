@@ -39,45 +39,37 @@
     }
 
     .dashboard-container {
-      max-width: 1380px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     /* Header Bar */
     .top-header {
       background: #1B2624;
       color: #F7F5EE;
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-radius: var(--radius-lg);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow-card);
     }
 
     .header-title-group h1 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
       color: #FAF8F2;
     }
 
     .header-title-group p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #B8C4C0;
       margin-top: 2px;
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
     }
 
     .live-pill {
@@ -89,6 +81,7 @@
       color: #6EE7B7;
       padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.75rem;
       font-weight: 600;
     }
 
@@ -117,11 +110,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      padding: 12px 15px;
       box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     .kpi-card.alert-highlight {
@@ -130,10 +120,10 @@
     }
 
     .kpi-label {
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
@@ -141,10 +131,9 @@
     }
 
     .kpi-value {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      margin: 6px 0 4px;
-      color: var(--text-primary);
+      margin: 4px 0 2px;
     }
 
     .kpi-card.alert-highlight .kpi-value {
@@ -152,26 +141,26 @@
     }
 
     .kpi-sub {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
     }
 
     .badge-pulse {
       background: var(--accent-coral);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       animation: pulse 1.6s infinite;
     }
 
-    /* Main Bento Grid (60% Left Triage Workspace / 40% Right Monitors) */
+    /* Main 2-Column Layout: Left Triage Table, Right Check-in Monitor */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.48fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 14px;
-      align-items: stretch;
+      align-items: start;
     }
 
     .panel-card {
@@ -179,36 +168,32 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
       overflow: hidden;
     }
 
     .panel-header {
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-subcard);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
     .panel-title {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
     .panel-subtitle {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--text-secondary);
     }
 
-    /* Left Panel: Triage Controls & Corridor Summary */
+    /* Triage Toolbar */
     .triage-toolbar {
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: #F8F6F0;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -226,32 +211,30 @@
     }
 
     .filter-select, .search-input {
-      font-size: 0.75rem;
-      padding: 5px 9px;
+      font-size: 0.74rem;
+      padding: 5px 8px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       background: #fff;
       color: var(--text-primary);
-      font-weight: 500;
     }
 
     .search-input {
-      width: 170px;
+      width: 150px;
     }
 
     .btn-route {
       background: var(--accent-teal);
       color: #fff;
       border: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: var(--radius-md);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.15s ease;
     }
 
     .btn-route:hover {
@@ -262,127 +245,61 @@
       background: var(--accent-amber);
     }
 
-    /* Corridor Summary Pills (Visualizing the 15 Blind Spots & 375 Buildings by Cluster) */
-    .corridor-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      padding: 11px 14px;
-      background: #FAF8F2;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .corridor-box {
-      background: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 9px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      border-top: 3px solid #A52A2A;
-    }
-
-    .corridor-box:hover, .corridor-box.selected {
-      border-color: var(--accent-navy);
-      background: #F2F6F8;
-      transform: translateY(-1px);
-    }
-
-    .corridor-name {
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .corridor-metrics {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-top: 4px;
-    }
-
-    .corridor-bldgs {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--accent-coral);
-    }
-
-    .corridor-score {
-      font-size: 0.67rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    /* Route Planner Drawer / Box inside Triage Panel */
+    /* Route Planner Strip */
     .route-box {
       display: none;
       margin: 10px 14px 0;
-      padding: 11px 13px;
+      padding: 10px 12px;
       background: #1B2624;
       color: #FAF8F2;
       border-radius: var(--radius-md);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
     .route-box.visible {
       display: block;
     }
 
-    .route-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-    }
-
     .route-steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
+      margin-top: 7px;
     }
 
     .route-step {
       background: rgba(255,255,255,0.08);
-      padding: 7px 9px;
+      padding: 6px 8px;
       border-radius: 6px;
       border-left: 3px solid #FACC15;
     }
 
     .route-step strong {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #FDE047;
     }
 
     .route-step span {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       color: #D4CEC0;
     }
 
-    /* Main Workspace Body: Table + Slide-in Detail Card */
+    /* Table + Slide-over Detail Card */
     .workspace-body {
       position: relative;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
       overflow: hidden;
     }
 
     .table-wrap {
-      flex: 1;
       overflow-y: auto;
-      max-height: 365px;
+      max-height: 415px;
     }
 
     table.triage-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-align: left;
     }
 
@@ -392,16 +309,15 @@
       background: var(--bg-subcard);
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-bottom: 1px solid var(--border-subtle);
       z-index: 2;
     }
 
     table.triage-table td {
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-bottom: 1px solid #ECE7DA;
       vertical-align: middle;
     }
@@ -419,12 +335,33 @@
       background: #E8F1F5;
     }
 
+    .person-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar-svg {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .avatar-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
     .risk-pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
       font-weight: 700;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: #fff;
     }
 
@@ -433,10 +370,8 @@
     .risk-elevated { background: #D95F4E; }
 
     .checkin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.7rem;
+      display: inline-block;
+      font-size: 0.69rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
@@ -446,16 +381,16 @@
     .cb-pending { background: var(--accent-amber-bg); color: var(--accent-amber); }
     .cb-safe { background: var(--accent-teal-bg); color: var(--accent-teal); }
 
-    /* Building Detail Drawer inside Workspace */
+    /* Building Detail Slide-over Card */
     .detail-drawer {
       position: absolute;
       top: 10px;
       right: 12px;
-      width: 280px;
+      width: 276px;
       background: rgba(252, 251, 248, 0.99);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 13px 15px;
+      padding: 13px 14px;
       box-shadow: 0 8px 24px rgba(27, 38, 36, 0.22);
       transform: translateX(120%);
       transition: transform 0.25s ease;
@@ -466,60 +401,48 @@
       transform: translateX(0);
     }
 
-    .drawer-header {
+    .drawer-top-profile {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      gap: 9px;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 7px;
+      padding-bottom: 8px;
       margin-bottom: 8px;
     }
 
-    .drawer-header h4 {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
     .drawer-close {
+      margin-left: auto;
       background: none;
       border: none;
       font-size: 1.15rem;
       cursor: pointer;
       color: var(--text-secondary);
-      line-height: 1;
     }
 
     .detail-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
-      padding: 4.5px 0;
+      font-size: 0.74rem;
+      padding: 4px 0;
       border-bottom: 1px dashed #E5E0D3;
     }
 
     .detail-row span:first-child { color: var(--text-secondary); }
-    .detail-row span:last-child { font-weight: 700; color: var(--text-primary); }
+    .detail-row span:last-child { font-weight: 700; }
 
-    /* Right Column Stack */
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    /* Right Panel: Safe Check-in Monitor */
     .checkin-overview {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 12px 16px;
+      gap: 15px;
+      padding: 12px 15px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .donut-wrap {
       position: relative;
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       flex-shrink: 0;
     }
 
@@ -530,13 +453,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      color: var(--text-primary);
     }
 
     .donut-center small {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -546,7 +468,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .stat-line {
@@ -569,7 +491,7 @@
 
     .alert-feed {
       padding: 10px 14px;
-      max-height: 215px;
+      max-height: 310px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -590,19 +512,26 @@
       border-left-color: var(--accent-teal);
     }
 
-    .alert-top {
+    .alert-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .alert-title-group {
+      flex: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
-      margin-bottom: 4px;
     }
 
     .overdue-tag {
       background: var(--accent-coral);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       padding: 1px 6px;
       border-radius: 4px;
     }
@@ -612,7 +541,7 @@
     }
 
     .alert-meta {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-secondary);
       margin-bottom: 7px;
     }
@@ -624,7 +553,7 @@
     }
 
     .btn-xs {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 5px;
@@ -632,7 +561,6 @@
       background: #fff;
       color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .btn-xs:hover {
@@ -641,45 +569,109 @@
       border-color: var(--accent-navy);
     }
 
-    .buddy-body {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Floating Side Tab & Slide-Over Drawer for Community Mutual-Aid Network */
+    .side-buddy-tab {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--accent-navy);
+      color: #FAF8F2;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      padding: 12px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      cursor: pointer;
+      box-shadow: -3px 3px 12px rgba(27, 38, 36, 0.22);
+      z-index: 900;
+      letter-spacing: 0.04em;
     }
 
-    .buddy-cta {
-      background: var(--bg-subcard);
-      border: 1px dashed var(--accent-teal);
-      border-radius: var(--radius-md);
-      padding: 9px 12px;
+    .side-buddy-tab:hover {
+      background: #142836;
+    }
+
+    .buddy-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 38, 36, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 1000;
+    }
+
+    .buddy-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .buddy-drawer-panel {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -8px 0 28px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      gap: 14px;
+    }
+
+    .buddy-drawer-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .buddy-cta-text h5 {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-primary);
+    .buddy-register-card {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
     }
 
-    .buddy-cta-text p {
-      font-size: 0.71rem;
-      color: var(--text-secondary);
+    .buddy-register-card h5 {
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.76rem;
+      background: #fff;
     }
 
     .btn-buddy {
       background: var(--accent-navy);
       color: #fff;
       border: none;
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: 6px;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      width: 100%;
     }
 
     .btn-buddy:hover {
@@ -689,18 +681,25 @@
     .dispatch-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .dispatch-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 7px 10px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
       background: #fff;
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      font-size: 0.75rem;
+      border-radius: 7px;
+      font-size: 0.74rem;
+    }
+
+    .dispatch-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .dispatch-info strong {
@@ -709,14 +708,14 @@
     }
 
     .dispatch-info span {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--text-secondary);
     }
 
     .status-tag {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -725,51 +724,7 @@
     .tag-safe { background: var(--accent-teal-bg); color: var(--accent-teal); }
     .tag-medical { background: var(--accent-coral-bg); color: var(--accent-coral); }
 
-    /* Modal & Toast */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(27, 38, 36, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-
-    .modal-box h4 { font-size: 0.96rem; margin-bottom: 4px; }
-    .modal-box p { font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 12px; }
-
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.74rem; font-weight: 600; margin-bottom: 3px; }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      font-size: 0.78rem;
-      background: #fff;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -778,30 +733,33 @@
       color: #FAF8F2;
       padding: 10px 15px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       box-shadow: 0 6px 18px rgba(0,0,0,0.22);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
-      z-index: 1100;
+      z-index: 1200;
     }
 
     .toast.show { opacity: 1; }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .main-grid { grid-template-columns: 1fr; }
-      .corridor-strip { grid-template-columns: repeat(2, 1fr); }
       .route-steps { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
       .kpi-grid { grid-template-columns: 1fr; }
-      .corridor-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- Right-Edge Floating Button for Community Mutual-Aid Network -->
+  <button class="side-buddy-tab" onclick="openBuddyDrawer()" title="Open Community Mutual-Aid Network">
+    Care Buddies &amp; Mutual Aid
+  </button>
+
   <div class="dashboard-container">
     <!-- Top Header -->
     <header class="top-header">
@@ -809,10 +767,7 @@
         <h1>Light Behind Every Door: Solo-Living Elderly Safety &amp; Support Dashboard</h1>
         <p>Spatial Early-Warning &amp; Proactive Outreach Console for Hong Kong District Care Teams &amp; NGOs</p>
       </div>
-      <div class="header-meta">
-        <span class="live-pill"><span class="live-dot"></span> Active Triage Console</span>
-        <span style="color:#D4CEC0;">15 Priority Blind Spots · 375 Aged Buildings</span>
-      </div>
+      <div class="live-pill"><span class="live-dot"></span> Active Triage Console</div>
     </header>
 
     <!-- 1. Top KPI Summary Bar -->
@@ -826,7 +781,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Daily Check-in Rate</div>
         <div class="kpi-value" style="color: var(--accent-teal);" id="kpi-checkin-rate">94.7%</div>
-        <div class="kpi-sub" id="kpi-checkin-sub">1,420 / 1,500 Enrolled Seniors Checked In</div>
+        <div class="kpi-sub">1,420 / 1,500 Enrolled Seniors Checked In</div>
       </div>
 
       <div class="kpi-card alert-highlight">
@@ -841,41 +796,40 @@
       <div class="kpi-card">
         <div class="kpi-label">Active Community Care Buddies</div>
         <div class="kpi-value" style="color: var(--accent-navy);" id="kpi-buddy-count">312 Online</div>
-        <div class="kpi-sub">Verified neighbors &amp; volunteers within 500m radius</div>
+        <div class="kpi-sub">Click side tab to register or view 500m dispatch</div>
       </div>
     </section>
 
-    <!-- Main Bento Grid -->
+    <!-- Main 2-Column Grid -->
     <main class="main-grid">
-      <!-- 2. Left/Center Main Panel: Priority Blind Spots & Aged Building Triage Matrix -->
+      <!-- 2. Left Main Panel: Priority Blind Spots & Aged Building Triage -->
       <section class="panel-card">
         <div class="panel-header">
           <div>
-            <div class="panel-title">Priority Blind Spots &amp; Aged Building Outreach Triage (375 Risk Nodes)</div>
-            <div class="panel-subtitle">Filter by blind-spot corridor or check-in status, click any building row to inspect &amp; dispatch Care Buddies</div>
+            <div class="panel-title">Priority Blind Spots &amp; Aged Building Outreach Triage</div>
+            <div class="panel-subtitle">Click any row to view senior profile, building age &amp; assign nearby Care Buddy</div>
           </div>
         </div>
 
-        <!-- Filter & Route Toolbar -->
         <div class="triage-toolbar">
           <div class="filter-group">
             <select class="filter-select" id="filter-corridor" onchange="renderTable()">
-              <option value="ALL">All 15 Priority Blind Spots (375 Bldgs)</option>
-              <option value="North Border">North Border Corridor (251 Bldgs)</option>
-              <option value="Central NT">Central NT / Lam Tsuen Valley (63 Bldgs)</option>
-              <option value="Tuen Mun West">Tuen Mun West Coast (25 Bldgs)</option>
+              <option value="ALL">All 15 Blind Spots (375 Bldgs)</option>
+              <option value="North Border">North Border (251 Bldgs)</option>
+              <option value="Central NT">Central NT (63 Bldgs)</option>
+              <option value="Tuen Mun West">Tuen Mun West (25 Bldgs)</option>
               <option value="South Lantau">South Lantau &amp; Tai O (21 Bldgs)</option>
-              <option value="Sai Kung & South">Sai Kung Fringe &amp; HK South (15 Bldgs)</option>
+              <option value="Sai Kung & South">Sai Kung &amp; HK South (15 Bldgs)</option>
             </select>
 
             <select class="filter-select" id="filter-status" onchange="renderTable()">
-              <option value="ALL">All Check-in Statuses</option>
-              <option value="Overdue">Overdue (&gt;24h) Only</option>
-              <option value="Pending">Pending Window</option>
-              <option value="Safe">Checked In (Safe)</option>
+              <option value="ALL">All Statuses</option>
+              <option value="Overdue">Overdue (&gt;24h)</option>
+              <option value="Pending">Pending</option>
+              <option value="Safe">Safe</option>
             </select>
 
-            <input type="text" class="search-input" id="search-bldg" placeholder="Search building or ID..." oninput="renderTable()" />
+            <input type="text" class="search-input" id="search-bldg" placeholder="Search building / ID..." oninput="renderTable()" />
           </div>
 
           <button class="btn-route" id="btn-plan-route" onclick="toggleOutreachRoute()">
@@ -883,86 +837,39 @@
           </button>
         </div>
 
-        <!-- 5 Geographic Cluster Summary Cards (Directly reflecting the crimson clusters in ArcGIS results) -->
-        <div class="corridor-strip">
-          <div class="corridor-box" onclick="selectCorridor('North Border', this)">
-            <div class="corridor-name">North Border (Sha Tau Kok)</div>
-            <div class="corridor-metrics">
-              <span class="corridor-bldgs">251 Bldgs</span>
-              <span class="corridor-score">Max 0.576</span>
-            </div>
-          </div>
-
-          <div class="corridor-box" onclick="selectCorridor('Central NT', this)">
-            <div class="corridor-name">Central NT (Pat Heung)</div>
-            <div class="corridor-metrics">
-              <span class="corridor-bldgs">63 Bldgs</span>
-              <span class="corridor-score">Max 0.531</span>
-            </div>
-          </div>
-
-          <div class="corridor-box" onclick="selectCorridor('Tuen Mun West', this)">
-            <div class="corridor-name">Tuen Mun West Coast</div>
-            <div class="corridor-metrics">
-              <span class="corridor-bldgs">25 Bldgs</span>
-              <span class="corridor-score">Max 0.556</span>
-            </div>
-          </div>
-
-          <div class="corridor-box" onclick="selectCorridor('South Lantau', this)">
-            <div class="corridor-name">South Lantau &amp; Tai O</div>
-            <div class="corridor-metrics">
-              <span class="corridor-bldgs">21 Bldgs</span>
-              <span class="corridor-score">Max 0.568</span>
-            </div>
-          </div>
-
-          <div class="corridor-box" onclick="selectCorridor('Sai Kung & South', this)">
-            <div class="corridor-name">Sai Kung Fringe &amp; South</div>
-            <div class="corridor-metrics">
-              <span class="corridor-bldgs">15 Bldgs</span>
-              <span class="corridor-score">Max 0.529</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Expandable Optimized Outreach Route Plan -->
+        <!-- Expandable Route Planner -->
         <div class="route-box" id="route-box">
-          <div class="route-box-header">
-            <strong>Optimized Social Worker Outreach Sequence (North Border Priority Cluster · Est. 28 mins walk)</strong>
-            <span style="color:#6EE7B7; font-size:0.7rem;">3D Pedestrian Least-Effort Path</span>
-          </div>
+          <strong>Optimized Social Worker Walking Route (North Border Cluster · Est. 28 mins)</strong>
           <div class="route-steps">
             <div class="route-step">
-              <strong>Stop 1 · 09:30 AM</strong>
-              <span>Sha Tau Kok Old Bldg (26h Overdue · 54y)</span>
+              <strong>Stop 1 · 09:30</strong>
+              <span>Sha Tau Kok Old Bldg (26h Overdue)</span>
             </div>
             <div class="route-step">
-              <strong>Stop 2 · 10:05 AM</strong>
-              <span>Ta Kwu Ling House 14 (14h Pending · 49y)</span>
+              <strong>Stop 2 · 10:05</strong>
+              <span>Ta Kwu Ling House 14 (14h Pending)</span>
             </div>
             <div class="route-step">
-              <strong>Stop 3 · 10:40 AM</strong>
-              <span>Kwu Tung North House (11h Pending · 47y)</span>
+              <strong>Stop 3 · 10:40</strong>
+              <span>Kwu Tung North House (11h Pending)</span>
             </div>
             <div class="route-step">
-              <strong>Stop 4 · 11:15 AM</strong>
-              <span>Luk Keng Tenement (Wellness Check · 58y)</span>
+              <strong>Stop 4 · 11:15</strong>
+              <span>Luk Keng Tenement (Wellness Check)</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Aged Building Triage Table + Slide-over Detail Card -->
         <div class="workspace-body">
           <div class="table-wrap">
             <table class="triage-table">
               <thead>
                 <tr>
-                  <th>Aged Building (&ge;40 yrs)</th>
-                  <th>Blind Spot Corridor</th>
-                  <th>Age</th>
+                  <th>Senior &amp; Aged Building</th>
+                  <th>Corridor</th>
+                  <th>Bldg Age</th>
                   <th>RiskScore</th>
-                  <th>Check-in Status</th>
+                  <th>Check-in</th>
                   <th>Nearest Buddy</th>
                 </tr>
               </thead>
@@ -970,20 +877,21 @@
             </table>
           </div>
 
-          <!-- Slide-Over Building Detail Card -->
+          <!-- Slide-Over Building & Senior Detail Card -->
           <aside class="detail-drawer" id="detail-drawer">
-            <div class="drawer-header">
+            <div class="drawer-top-profile">
+              <div id="d-avatar"></div>
               <div>
-                <h4 id="d-bldg-name">Sha Tau Kok Old Bldg</h4>
-                <span style="font-size:0.7rem; color:var(--accent-coral); font-weight:700;" id="d-zone">North Border Blind Spot</span>
+                <h4 style="font-size:0.84rem;" id="d-bldg-name">Sha Tau Kok Old Bldg</h4>
+                <span style="font-size:0.69rem; color:var(--accent-coral); font-weight:700;" id="d-zone">North Border Blind Spot</span>
               </div>
               <button class="drawer-close" onclick="closeDrawer()" title="Close">&times;</button>
             </div>
-            <div class="detail-row"><span>Building Age</span><span id="d-age">54 Years (1972)</span></div>
-            <div class="detail-row"><span>STPUG RiskScore</span><span id="d-score" style="color:var(--accent-coral);">0.576 (Rank #1)</span></div>
-            <div class="detail-row"><span>Resident ID</span><span id="d-res">HK-ND-0418 (Age 82)</span></div>
+            <div class="detail-row"><span>Building Age</span><span id="d-age">54 yrs (1972)</span></div>
+            <div class="detail-row"><span>STPUG RiskScore</span><span id="d-score" style="color:var(--accent-coral);">0.576</span></div>
+            <div class="detail-row"><span>Senior Profile</span><span id="d-res">HK-ND-0418 · 82y Male</span></div>
             <div class="detail-row"><span>Last Check-in</span><span id="d-checkin" style="color:var(--accent-coral);">26 hrs ago (Overdue)</span></div>
-            <div class="detail-row" style="border-bottom:none;"><span>Assigned Buddy</span><span id="d-buddy">M. Chan (220m away)</span></div>
+            <div class="detail-row" style="border-bottom:none;"><span>Assigned Buddy</span><span id="d-buddy">M. Chan (220m)</span></div>
             <button class="btn-route" style="width:100%; justify-content:center; margin-top:9px;" onclick="triggerSingleDispatch()">
               Alert Assigned Care Buddy
             </button>
@@ -991,184 +899,256 @@
         </div>
       </section>
 
-      <!-- Right Column Stack -->
-      <div class="right-stack">
-        <!-- 3. Right Panel Top: Safe Check-in Monitor -->
-        <section class="panel-card">
-          <div class="panel-header">
-            <div>
-              <div class="panel-title">Safe Check-in Monitor</div>
-              <div class="panel-subtitle">Automated daily wellness &amp; smart-meter check-in feed</div>
+      <!-- 3. Right Panel: Safe Check-in Monitor -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Safe Check-in Monitor</div>
+            <div class="panel-subtitle">Daily wellness check-in ring &amp; overdue alerts (&gt;24h)</div>
+          </div>
+        </div>
+
+        <div class="checkin-overview">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 36 36" width="88" height="88">
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#E5E0D3" stroke-width="3.6" />
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#0D9488" stroke-width="3.6"
+                stroke-dasharray="94.7 100" stroke-dashoffset="25" />
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#D97706" stroke-width="3.6"
+                stroke-dasharray="4.1 100" stroke-dashoffset="-69.7" />
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#B82935" stroke-width="3.6"
+                stroke-dasharray="1.2 100" stroke-dashoffset="-73.8" />
+            </svg>
+            <div class="donut-center">
+              94.7%
+              <small>Safe</small>
             </div>
           </div>
 
-          <div class="checkin-overview">
-            <div class="donut-wrap">
-              <svg viewBox="0 0 36 36" width="92" height="92">
-                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#E5E0D3" stroke-width="3.6" />
-                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#0D9488" stroke-width="3.6"
-                  stroke-dasharray="94.7 100" stroke-dashoffset="25" />
-                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#D97706" stroke-width="3.6"
-                  stroke-dasharray="4.1 100" stroke-dashoffset="-69.7" />
-                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#B82935" stroke-width="3.6"
-                  stroke-dasharray="1.2 100" stroke-dashoffset="-73.8" />
-              </svg>
-              <div class="donut-center">
-                94.7%
-                <small>Safe</small>
-              </div>
+          <div class="checkin-stats">
+            <div class="stat-line">
+              <span class="dot-label"><span class="dot" style="background:var(--accent-teal);"></span> Checked In Today</span>
+              <strong>1,420 (94.7%)</strong>
             </div>
-
-            <div class="checkin-stats">
-              <div class="stat-line">
-                <span class="dot-label"><span class="dot" style="background:var(--accent-teal);"></span> Checked In Today</span>
-                <strong>1,420 (94.7%)</strong>
-              </div>
-              <div class="stat-line">
-                <span class="dot-label"><span class="dot" style="background:var(--accent-amber);"></span> Pending Window</span>
-                <strong>62 (4.1%)</strong>
-              </div>
-              <div class="stat-line">
-                <span class="dot-label"><span class="dot" style="background:var(--accent-coral);"></span> Overdue (&gt;24h)</span>
-                <strong style="color:var(--accent-coral);" id="stat-overdue-num">18 (1.2%)</strong>
-              </div>
+            <div class="stat-line">
+              <span class="dot-label"><span class="dot" style="background:var(--accent-amber);"></span> Pending Window</span>
+              <strong>62 (4.1%)</strong>
+            </div>
+            <div class="stat-line">
+              <span class="dot-label"><span class="dot" style="background:var(--accent-coral);"></span> Overdue (&gt;24h)</span>
+              <strong style="color:var(--accent-coral);" id="stat-overdue-num">18 (1.2%)</strong>
             </div>
           </div>
+        </div>
 
-          <div class="alert-feed" id="alert-feed">
-            <div class="alert-item" id="alert-1">
-              <div class="alert-top">
+        <div class="alert-feed" id="alert-feed">
+          <div class="alert-item" id="alert-1">
+            <div class="alert-head">
+              <span id="alert-av-1"></span>
+              <div class="alert-title-group">
                 <span>Unit 4B, Sha Tau Kok Old Bldg</span>
                 <span class="overdue-tag">26h Overdue</span>
               </div>
-              <div class="alert-meta">Resident #HK-ND-0418 (82y) · Bldg Age: 54 yrs · RiskScore: 0.576</div>
-              <div class="alert-actions">
-                <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Emergency Contact Notified')">Notify Emergency Contact</button>
-                <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Care Team Dispatched')">Dispatch Care Team</button>
-                <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
-              </div>
             </div>
+            <div class="alert-meta">Mr. Chan (#HK-ND-0418, 82y Male) · Bldg Age: 54 yrs · RiskScore: 0.576</div>
+            <div class="alert-actions">
+              <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Emergency Contact Notified')">Notify Emergency Contact</button>
+              <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Care Team Dispatched')">Dispatch Care Team</button>
+              <button class="btn-xs" onclick="handleAlertAction('alert-1', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
+            </div>
+          </div>
 
-            <div class="alert-item" id="alert-2">
-              <div class="alert-top">
-                <span>Flat 2A, Pat Heung / Shek Kong House</span>
+          <div class="alert-item" id="alert-2">
+            <div class="alert-head">
+              <span id="alert-av-2"></span>
+              <div class="alert-title-group">
+                <span>Flat 2A, Pat Heung Old House</span>
                 <span class="overdue-tag">29h Overdue</span>
               </div>
-              <div class="alert-meta">Resident #HK-YL-1109 (79y) · Bldg Age: 48 yrs · RiskScore: 0.531</div>
-              <div class="alert-actions">
-                <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Emergency Contact Notified')">Notify Emergency Contact</button>
-                <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Care Team Dispatched')">Dispatch Care Team</button>
-                <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
-              </div>
             </div>
+            <div class="alert-meta">Ms. Leung (#HK-YL-1109, 79y Female) · Bldg Age: 48 yrs · RiskScore: 0.531</div>
+            <div class="alert-actions">
+              <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Emergency Contact Notified')">Notify Emergency Contact</button>
+              <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Care Team Dispatched')">Dispatch Care Team</button>
+              <button class="btn-xs" onclick="handleAlertAction('alert-2', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
+            </div>
+          </div>
 
-            <div class="alert-item" id="alert-3">
-              <div class="alert-top">
-                <span>Rm 12, Mui Wo / South Lantau Tenement</span>
+          <div class="alert-item" id="alert-3">
+            <div class="alert-head">
+              <span id="alert-av-3"></span>
+              <div class="alert-title-group">
+                <span>Rm 12, Mui Wo Old Tenement</span>
                 <span class="overdue-tag">25h Overdue</span>
               </div>
-              <div class="alert-meta">Resident #HK-IS-0892 (85y) · Bldg Age: 61 yrs · RiskScore: 0.562</div>
-              <div class="alert-actions">
-                <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Emergency Contact Notified')">Notify Emergency Contact</button>
-                <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Care Team Dispatched')">Dispatch Care Team</button>
-                <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
-              </div>
+            </div>
+            <div class="alert-meta">Ms. Wong (#HK-IS-0892, 85y Female) · Bldg Age: 61 yrs · RiskScore: 0.562</div>
+            <div class="alert-actions">
+              <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Emergency Contact Notified')">Notify Emergency Contact</button>
+              <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Care Team Dispatched')">Dispatch Care Team</button>
+              <button class="btn-xs" onclick="handleAlertAction('alert-3', 'Nearby Buddy Alerted')">Alert Nearby Buddy</button>
             </div>
           </div>
-        </section>
-
-        <!-- 4. Right Panel Bottom: Community Mutual-Aid Network -->
-        <section class="panel-card">
-          <div class="panel-header">
-            <div>
-              <div class="panel-title">Community Mutual-Aid Network</div>
-              <div class="panel-subtitle">500m micro-neighborhood Care Buddy matching &amp; live visit log</div>
-            </div>
-          </div>
-
-          <div class="buddy-body">
-            <div class="buddy-cta">
-              <div class="buddy-cta-text">
-                <h5>Become a Neighborhood Care Buddy</h5>
-                <p>Receive proximity alerts within 500m to check on solo seniors.</p>
-              </div>
-              <button class="btn-buddy" onclick="openModal()">+ Register as Care Buddy</button>
-            </div>
-
-            <div class="dispatch-list" id="dispatch-list">
-              <div class="dispatch-row">
-                <div class="dispatch-info">
-                  <strong>Buddy #B-104 (M. Chan · 220m away)</strong>
-                  <span>Responding to Sha Tau Kok Old Bldg (Unit 4B)</span>
-                </div>
-                <span class="status-tag tag-enroute">En Route</span>
-              </div>
-
-              <div class="dispatch-row">
-                <div class="dispatch-info">
-                  <strong>Buddy #B-089 (S. Wong · 140m away)</strong>
-                  <span>Checked Ta Kwu Ling / Ping Che Village House 8</span>
-                </div>
-                <span class="status-tag tag-safe">Visited - Safe</span>
-              </div>
-
-              <div class="dispatch-row">
-                <div class="dispatch-info">
-                  <strong>Care Team #CT-07 (L. Leung · 380m away)</strong>
-                  <span>Checked Lung Kwu Tan Old Terrace (Tuen Mun West)</span>
-                </div>
-                <span class="status-tag tag-medical">Needs Medical Follow-up</span>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   </div>
 
-  <!-- Register Care Buddy Modal -->
-  <div class="modal-backdrop" id="buddy-modal">
-    <div class="modal-box">
-      <h4>Register as Community Care Buddy</h4>
-      <p>Join the 500m neighborhood rapid-response network to support solo-living older adults.</p>
-      <div class="form-group">
-        <label>Volunteer Name / Alias</label>
-        <input type="text" id="buddy-name" placeholder="e.g., K. Ho" />
+  <!-- 4. Slide-Over Side Drawer: Community Mutual-Aid Network -->
+  <div class="buddy-drawer-backdrop" id="buddy-drawer" onclick="closeBuddyDrawer(event)">
+    <aside class="buddy-drawer-panel" onclick="event.stopPropagation()">
+      <div class="buddy-drawer-header">
+        <div>
+          <h4 style="font-size:0.94rem;">Community Mutual-Aid Network</h4>
+          <span style="font-size:0.71rem; color:var(--text-secondary);">500m neighbor Care Buddy registration &amp; live visit log</span>
+        </div>
+        <button class="drawer-close" onclick="closeBuddyDrawer()" title="Close">&times;</button>
       </div>
-      <div class="form-group">
-        <label>District / Priority STPUG Blind Spot</label>
-        <select id="buddy-zone">
-          <option value="North Border (Sha Tau Kok / Ta Kwu Ling)">North Border (Sha Tau Kok / Ta Kwu Ling)</option>
-          <option value="Central NT (Pat Heung / Lam Tsuen)">Central NT (Pat Heung / Lam Tsuen)</option>
-          <option value="Tuen Mun West (Lung Kwu Tan)">Tuen Mun West (Lung Kwu Tan)</option>
-          <option value="South Lantau (Mui Wo / Pui O) & Tai O">South Lantau (Mui Wo / Pui O) &amp; Tai O</option>
-          <option value="Sai Kung Fringe & Southern District">Sai Kung Fringe &amp; Southern District</option>
-        </select>
+
+      <!-- Register as Care Buddy Form -->
+      <div class="buddy-register-card">
+        <h5>+ Register as Care Buddy</h5>
+        <div class="form-group">
+          <label>Volunteer Name &amp; Role</label>
+          <input type="text" id="buddy-name" placeholder="e.g., K. Ho (Neighbor)" />
+        </div>
+        <div class="form-group">
+          <label>Gender / Style Preset</label>
+          <select id="buddy-gender">
+            <option value="young-m">Male Volunteer</option>
+            <option value="young-f">Female Volunteer</option>
+            <option value="elder-m">Senior Male Buddy</option>
+            <option value="elder-f">Senior Female Buddy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority Blind Spot Zone</label>
+          <select id="buddy-zone">
+            <option value="North Border (Sha Tau Kok / Ta Kwu Ling)">North Border (Sha Tau Kok / Ta Kwu Ling)</option>
+            <option value="Central NT (Pat Heung / Lam Tsuen)">Central NT (Pat Heung / Lam Tsuen)</option>
+            <option value="Tuen Mun West (Lung Kwu Tan)">Tuen Mun West (Lung Kwu Tan)</option>
+            <option value="South Lantau (Mui Wo / Pui O) & Tai O">South Lantau (Mui Wo / Pui O) &amp; Tai O</option>
+            <option value="Sai Kung Fringe & Southern District">Sai Kung Fringe &amp; Southern District</option>
+          </select>
+        </div>
+        <button class="btn-buddy" onclick="submitBuddy()">Confirm Care Buddy Registration</button>
       </div>
-      <div class="modal-footer">
-        <button class="btn-xs" onclick="closeModal()">Cancel</button>
-        <button class="btn-buddy" onclick="submitBuddy()">Confirm Registration</button>
+
+      <!-- Live 500m Dispatch Status List -->
+      <div>
+        <div style="font-size:0.78rem; font-weight:700; margin-bottom:7px;">Live 500m Neighborhood Visit Status</div>
+        <div class="dispatch-list" id="dispatch-list">
+          <div class="dispatch-row">
+            <div class="dispatch-left">
+              <span id="disp-av-1"></span>
+              <div class="dispatch-info">
+                <strong>Buddy #B-104 (M. Chan · 220m)</strong>
+                <span>Sha Tau Kok Old Bldg (Unit 4B)</span>
+              </div>
+            </div>
+            <span class="status-tag tag-enroute">En Route</span>
+          </div>
+
+          <div class="dispatch-row">
+            <div class="dispatch-left">
+              <span id="disp-av-2"></span>
+              <div class="dispatch-info">
+                <strong>Buddy #B-089 (S. Wong · 140m)</strong>
+                <span>Ta Kwu Ling Village House 8</span>
+              </div>
+            </div>
+            <span class="status-tag tag-safe">Visited - Safe</span>
+          </div>
+
+          <div class="dispatch-row">
+            <div class="dispatch-left">
+              <span id="disp-av-3"></span>
+              <div class="dispatch-info">
+                <strong>Care Team #CT-07 (L. Leung · 380m)</strong>
+                <span>Lung Kwu Tan Old Terrace</span>
+              </div>
+            </div>
+            <span class="status-tag tag-medical">Needs Medical Follow-up</span>
+          </div>
+        </div>
       </div>
-    </div>
+    </aside>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    // Dataset representing high-risk aged buildings (>=40 yrs) across the 15 priority alert blind spots
+    // Flat-vector cartoon avatar generator matching clean editorial illustration style + age/gender cues
+    function getAvatarSVG(type, sizeClass = "avatar-svg") {
+      // types: 'elder-m', 'elder-f', 'young-m', 'young-f'
+      if (type === "elder-m") {
+        // Older male: soft warm cream circle, silver-grey hair, round glasses, warm smile, teal cardigan
+        return `<svg class="${sizeClass}" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#EFE8D8"/>
+          <path d="M10 43 C11 35, 17 32, 24 32 C31 32, 37 35, 38 43 Z" fill="#2A6F68" stroke="#1B2624" stroke-width="1.6"/>
+          <path d="M21 32 L24 38 L27 32" fill="#FCFBF8" stroke="#1B2624" stroke-width="1.4"/>
+          <circle cx="24" cy="22" r="9.5" fill="#F2C6A9" stroke="#1B2624" stroke-width="1.6"/>
+          <!-- Silver-grey thinning hair -->
+          <path d="M14.5 20 C14.5 13, 18.5 11, 24 11 C29.5 11, 33.5 13, 33.5 20 C31.5 16, 28 15, 24 15 C20 15, 16.5 16, 14.5 20 Z" fill="#CBD5E1" stroke="#1B2624" stroke-width="1.5"/>
+          <!-- Glasses -->
+          <circle cx="20.5" cy="22.5" r="2.8" fill="none" stroke="#1B2624" stroke-width="1.3"/>
+          <circle cx="27.5" cy="22.5" r="2.8" fill="none" stroke="#1B2624" stroke-width="1.3"/>
+          <line x1="23.3" y1="22.5" x2="24.7" y2="22.5" stroke="#1B2624" stroke-width="1.3"/>
+          <circle cx="20.5" cy="22.5" r="1" fill="#1B2624"/>
+          <circle cx="27.5" cy="22.5" r="1" fill="#1B2624"/>
+          <path d="M21.2 27.5 Q24 29.5 26.8 27.5" fill="none" stroke="#1B2624" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === "elder-f") {
+        // Older female: soft sage/cream circle, silver-white bun/bob, warm amber-coral top, gentle smile
+        return `<svg class="${sizeClass}" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#E8EFEA"/>
+          <circle cx="24" cy="10.5" r="4.5" fill="#CBD5E1" stroke="#1B2624" stroke-width="1.5"/>
+          <path d="M10 43 C11 35, 17 32, 24 32 C31 32, 37 35, 38 43 Z" fill="#D97706" stroke="#1B2624" stroke-width="1.6"/>
+          <circle cx="24" cy="22.5" r="9" fill="#F4CBB2" stroke="#1B2624" stroke-width="1.6"/>
+          <!-- Silver bob hair framing face -->
+          <path d="M14.5 21 C14.5 13.5, 19 12, 24 12 C29 12, 33.5 13.5, 33.5 21 C34.5 25, 33.5 28, 31.5 29 C31.5 23, 29.5 17, 24 17 C18.5 17, 16.5 23, 16.5 29 C14.5 28, 13.5 25, 14.5 21 Z" fill="#CBD5E1" stroke="#1B2624" stroke-width="1.5"/>
+          <circle cx="20.8" cy="22.5" r="1.1" fill="#1B2624"/>
+          <circle cx="27.2" cy="22.5" r="1.1" fill="#1B2624"/>
+          <path d="M21.5 27.2 Q24 29.2 26.5 27.2" fill="none" stroke="#1B2624" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === "young-f") {
+        // Adult female buddy/volunteer: periwinkle/sky circle, dark top-knot bun, blue sweater
+        return `<svg class="${sizeClass}" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="24" fill="#E6ECF5"/>
+          <circle cx="24" cy="10" r="4.8" fill="#1E293B" stroke="#1B2624" stroke-width="1.5"/>
+          <path d="M10 43 C11 35, 17 32, 24 32 C31 32, 37 35, 38 43 Z" fill="#4F86C6" stroke="#1B2624" stroke-width="1.6"/>
+          <circle cx="24" cy="22.5" r="9" fill="#E9B896" stroke="#1B2624" stroke-width="1.6"/>
+          <path d="M14.5 21.5 C14.5 14, 19 12.5, 24 12.5 C29 12.5, 33.5 14, 33.5 21.5 C34.5 25.5, 33 28.5, 31.2 29.5 C31.2 23.5, 29.2 17.5, 24 17.5 C18.8 17.5, 16.8 23.5, 16.8 29.5 C15 28.5, 13.5 25.5, 14.5 21.5 Z" fill="#1E293B" stroke="#1B2624" stroke-width="1.5"/>
+          <circle cx="21" cy="22.5" r="1.15" fill="#1B2624"/>
+          <circle cx="27" cy="22.5" r="1.15" fill="#1B2624"/>
+          <path d="M21.5 27.3 Q24 29.4 26.5 27.3" fill="none" stroke="#1B2624" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      // Default 'young-m': adult male buddy/social worker, warm sand circle, dark hair, navy/slate top
+      return `<svg class="${sizeClass}" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="24" fill="#EAE5DC"/>
+        <path d="M10 43 C11 35, 17 32, 24 32 C31 32, 37 35, 38 43 Z" fill="#3B4D6B" stroke="#1B2624" stroke-width="1.6"/>
+        <circle cx="24" cy="22.5" r="9" fill="#E5B28E" stroke="#1B2624" stroke-width="1.6"/>
+        <path d="M15 21 C15 13.5, 19.5 12, 24.5 12 C29.5 12, 33 14.5, 33 21 C31 17.5, 27.5 16.5, 23 17 C19.5 17.4, 16.8 18.8, 15 21 Z" fill="#1E293B" stroke="#1B2624" stroke-width="1.5"/>
+        <circle cx="21" cy="22.5" r="1.15" fill="#1B2624"/>
+        <circle cx="27" cy="22.5" r="1.15" fill="#1B2624"/>
+        <path d="M21.6 27.4 Q24 29.3 26.4 27.4" fill="none" stroke="#1B2624" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>`;
+    }
+
     const riskBuildings = [
-      { id: 1, name: "Sha Tau Kok Old Bldg (Unit 4B)", corridor: "North Border", age: "54 yrs", year: 1972, score: "0.576", tier: "critical", status: "Overdue", checkin: "26 hrs ago (Overdue)", res: "HK-ND-0418 (82y)", buddy: "M. Chan (220m)" },
-      { id: 2, name: "Tai O Market St Aged Bldg", corridor: "South Lantau", age: "59 yrs", year: 1967, score: "0.568", tier: "critical", status: "Safe", checkin: "4 hrs ago (Safe)", res: "HK-IS-0915 (87y)", buddy: "P. Lau (210m)" },
-      { id: 3, name: "Mui Wo / Pui O Old Tenement", corridor: "South Lantau", age: "61 yrs", year: 1965, score: "0.562", tier: "critical", status: "Overdue", checkin: "25 hrs ago (Overdue)", res: "HK-IS-0892 (85y)", buddy: "H. Tam (150m)" },
-      { id: 4, name: "Luk Keng Stone Tenement", corridor: "North Border", age: "58 yrs", year: 1968, score: "0.576", tier: "critical", status: "Safe", checkin: "6 hrs ago (Safe)", res: "HK-ND-0603 (80y)", buddy: "W. Lam (410m)" },
-      { id: 5, name: "Lung Kwu Tan Coastal House", corridor: "Tuen Mun West", age: "53 yrs", year: 1973, score: "0.556", tier: "critical", status: "Pending", checkin: "15 hrs ago (Pending)", res: "HK-TM-0815 (84y)", buddy: "L. Leung (380m)" },
-      { id: 6, name: "Ta Kwu Ling Village House 14", corridor: "North Border", age: "49 yrs", year: 1977, score: "0.548", tier: "high", status: "Pending", checkin: "14 hrs ago (Pending)", res: "HK-ND-0512 (86y)", buddy: "T. Cheung (310m)" },
-      { id: 7, name: "San Tin Mai Po Old Terrace", corridor: "North Border", age: "52 yrs", year: 1974, score: "0.534", tier: "high", status: "Safe", checkin: "8 hrs ago (Safe)", res: "HK-YL-0912 (81y)", buddy: "K. Lau (280m)" },
-      { id: 8, name: "Pat Heung / Shek Kong House", corridor: "Central NT", age: "48 yrs", year: 1978, score: "0.531", tier: "high", status: "Overdue", checkin: "29 hrs ago (Overdue)", res: "HK-YL-1109 (79y)", buddy: "R. Ng (190m)" },
-      { id: 9, name: "Sai Kung West Foothill Bldg", corridor: "Sai Kung & South", age: "46 yrs", year: 1980, score: "0.529", tier: "high", status: "Safe", checkin: "7 hrs ago (Safe)", res: "HK-ST-0442 (78y)", buddy: "B. Ho (330m)" },
-      { id: 10, name: "Kwu Tung North Old House", corridor: "North Border", age: "47 yrs", year: 1979, score: "0.514", tier: "elevated", status: "Pending", checkin: "11 hrs ago (Pending)", res: "HK-ND-0721 (79y)", buddy: "E. Yeung (195m)" },
-      { id: 11, name: "Tai Tam / Stanley Old Terrace", corridor: "Sai Kung & South", age: "45 yrs", year: 1981, score: "0.504", tier: "elevated", status: "Safe", checkin: "9 hrs ago (Safe)", res: "HK-SO-0204 (81y)", buddy: "A. Kwok (290m)" },
-      { id: 12, name: "Lam Tsuen Fong Ma Po House", corridor: "Central NT", age: "50 yrs", year: 1976, score: "0.496", tier: "elevated", status: "Safe", checkin: "5 hrs ago (Safe)", res: "HK-TP-0318 (83y)", buddy: "C. Yip (260m)" }
+      { id: 1, seniorName: "Mr. Chan", avatarType: "elder-m", name: "Sha Tau Kok Old Bldg", corridor: "North Border", age: "54 yrs", year: 1972, score: "0.576", tier: "critical", status: "Overdue", checkin: "26 hrs ago (Overdue)", res: "HK-ND-0418 · 82y Male", buddy: "M. Chan (220m)" },
+      { id: 2, seniorName: "Ms. Leung", avatarType: "elder-f", name: "Tai O Market St Aged Bldg", corridor: "South Lantau", age: "59 yrs", year: 1967, score: "0.568", tier: "critical", status: "Safe", checkin: "4 hrs ago (Safe)", res: "HK-IS-0915 · 87y Female", buddy: "P. Lau (210m)" },
+      { id: 3, seniorName: "Ms. Wong", avatarType: "elder-f", name: "Mui Wo / Pui O Tenement", corridor: "South Lantau", age: "61 yrs", year: 1965, score: "0.562", tier: "critical", status: "Overdue", checkin: "25 hrs ago (Overdue)", res: "HK-IS-0892 · 85y Female", buddy: "H. Tam (150m)" },
+      { id: 4, seniorName: "Mr. Lam", avatarType: "elder-m", name: "Luk Keng Stone Tenement", corridor: "North Border", age: "58 yrs", year: 1968, score: "0.576", tier: "critical", status: "Safe", checkin: "6 hrs ago (Safe)", res: "HK-ND-0603 · 80y Male", buddy: "W. Lam (410m)" },
+      { id: 5, seniorName: "Mr. Cheung", avatarType: "elder-m", name: "Lung Kwu Tan Coastal House", corridor: "Tuen Mun West", age: "53 yrs", year: 1973, score: "0.556", tier: "critical", status: "Pending", checkin: "15 hrs ago (Pending)", res: "HK-TM-0815 · 84y Male", buddy: "L. Leung (380m)" },
+      { id: 6, seniorName: "Ms. Ho", avatarType: "elder-f", name: "Ta Kwu Ling House 14", corridor: "North Border", age: "49 yrs", year: 1977, score: "0.548", tier: "high", status: "Pending", checkin: "14 hrs ago (Pending)", res: "HK-ND-0512 · 86y Female", buddy: "T. Cheung (310m)" },
+      { id: 7, seniorName: "Mr. Lau", avatarType: "elder-m", name: "San Tin Mai Po Terrace", corridor: "North Border", age: "52 yrs", year: 1974, score: "0.534", tier: "high", status: "Safe", checkin: "8 hrs ago (Safe)", res: "HK-YL-0912 · 81y Male", buddy: "K. Lau (280m)" },
+      { id: 8, seniorName: "Ms. Ng", avatarType: "elder-f", name: "Pat Heung / Shek Kong House", corridor: "Central NT", age: "48 yrs", year: 1978, score: "0.531", tier: "high", status: "Overdue", checkin: "29 hrs ago (Overdue)", res: "HK-YL-1109 · 79y Female", buddy: "R. Ng (190m)" },
+      { id: 9, seniorName: "Mr. Yip", avatarType: "elder-m", name: "Sai Kung Foothill Bldg", corridor: "Sai Kung & South", age: "46 yrs", year: 1980, score: "0.529", tier: "high", status: "Safe", checkin: "7 hrs ago (Safe)", res: "HK-ST-0442 · 78y Male", buddy: "B. Ho (330m)" },
+      { id: 10, seniorName: "Ms. Yeung", avatarType: "elder-f", name: "Kwu Tung North Old House", corridor: "North Border", age: "47 yrs", year: 1979, score: "0.514", tier: "elevated", status: "Pending", checkin: "11 hrs ago (Pending)", res: "HK-ND-0721 · 79y Female", buddy: "E. Yeung (195m)" }
     ];
 
     let selectedId = null;
@@ -1182,7 +1162,7 @@
       const filtered = riskBuildings.filter(b => {
         const matchCorridor = corridorVal === "ALL" || b.corridor === corridorVal;
         const matchStatus = statusVal === "ALL" || b.status === statusVal;
-        const matchSearch = !searchVal || b.name.toLowerCase().includes(searchVal) || b.res.toLowerCase().includes(searchVal);
+        const matchSearch = !searchVal || b.name.toLowerCase().includes(searchVal) || b.seniorName.toLowerCase().includes(searchVal) || b.res.toLowerCase().includes(searchVal);
         return matchCorridor && matchStatus && matchSearch;
       });
 
@@ -1192,29 +1172,23 @@
         const activeClass = b.id === selectedId ? "active-row" : "";
         return `
           <tr class="${activeClass}" onclick="openDrawerById(${b.id})">
-            <td><strong>${b.name}</strong><br/><span style="font-size:0.68rem; color:var(--text-secondary);">ID: ${b.res}</span></td>
+            <td>
+              <div class="person-cell">
+                ${getAvatarSVG(b.avatarType)}
+                <div>
+                  <strong>${b.name}</strong><br/>
+                  <span style="font-size:0.68rem; color:var(--text-secondary);">${b.seniorName} · ${b.res.split("·")[1] || ""}</span>
+                </div>
+              </div>
+            </td>
             <td>${b.corridor}</td>
             <td>${b.age}</td>
             <td><span class="risk-pill ${riskClass}">${b.score}</span></td>
             <td><span class="checkin-badge ${statusClass}">${b.status}</span></td>
-            <td style="font-size:0.72rem; color:var(--text-secondary);">${b.buddy}</td>
+            <td style="font-size:0.71rem; color:var(--text-secondary);">${b.buddy}</td>
           </tr>
         `;
       }).join("");
-    }
-
-    function selectCorridor(corridorName, boxEl) {
-      const select = document.getElementById("filter-corridor");
-      const alreadySelected = boxEl.classList.contains("selected");
-      document.querySelectorAll(".corridor-box").forEach(el => el.classList.remove("selected"));
-
-      if (alreadySelected) {
-        select.value = "ALL";
-      } else {
-        boxEl.classList.add("selected");
-        select.value = corridorName;
-      }
-      renderTable();
     }
 
     function openDrawerById(id) {
@@ -1223,6 +1197,7 @@
       selectedId = id;
       renderTable();
 
+      document.getElementById("d-avatar").innerHTML = getAvatarSVG(b.avatarType);
       document.getElementById("d-bldg-name").textContent = b.name;
       document.getElementById("d-zone").textContent = `${b.corridor} Blind Spot`;
       document.getElementById("d-age").textContent = `${b.age} (${b.year})`;
@@ -1230,7 +1205,7 @@
       document.getElementById("d-res").textContent = b.res;
       document.getElementById("d-checkin").textContent = b.checkin;
       document.getElementById("d-checkin").style.color = b.status === "Overdue" ? "var(--accent-coral)" : (b.status === "Pending" ? "var(--accent-amber)" : "var(--accent-teal)");
-      document.getElementById("d-buddy").textContent = `${b.buddy} away`;
+      document.getElementById("d-buddy").textContent = b.buddy;
       document.getElementById("detail-drawer").classList.add("open");
     }
 
@@ -1247,9 +1222,9 @@
       const btn = document.getElementById("btn-plan-route");
       box.classList.toggle("visible", routeActive);
       btn.classList.toggle("active-route", routeActive);
-      btn.innerHTML = routeActive ? "<span>&#10005; Hide Outreach Route</span>" : "<span>&#10148; Plan Outreach Route</span>";
+      btn.innerHTML = routeActive ? "<span>&#10005; Hide Route</span>" : "<span>&#10148; Plan Outreach Route</span>";
       if (routeActive) {
-        showToast("Generated 4-stop priority outreach schedule for North Border Corridor.");
+        showToast("Generated 4-stop priority outreach schedule for North Border.");
       }
     }
 
@@ -1273,17 +1248,19 @@
       showToast(`Alert dispatched to ${buddy} for ${bldg}.`);
     }
 
+    // Side Drawer Controls for Community Mutual-Aid Network
+    function openBuddyDrawer() {
+      document.getElementById("buddy-drawer").classList.add("open");
+    }
+
+    function closeBuddyDrawer() {
+      document.getElementById("buddy-drawer").classList.remove("open");
+    }
+
     let buddyCount = 312;
-    function openModal() {
-      document.getElementById("buddy-modal").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("buddy-modal").classList.remove("open");
-    }
-
     function submitBuddy() {
-      const name = document.getElementById("buddy-name").value.trim() || "New Volunteer";
+      const name = document.getElementById("buddy-name").value.trim() || "K. Ho (Neighbor)";
+      const genderType = document.getElementById("buddy-gender").value;
       const zone = document.getElementById("buddy-zone").value;
       buddyCount += 1;
       document.getElementById("kpi-buddy-count").textContent = `${buddyCount} Online`;
@@ -1292,15 +1269,18 @@
       const row = document.createElement("div");
       row.className = "dispatch-row";
       row.innerHTML = `
-        <div class="dispatch-info">
-          <strong>Buddy #B-${buddyCount} (${name} · Active)</strong>
-          <span>Standby in ${zone} (500m radius)</span>
+        <div class="dispatch-left">
+          ${getAvatarSVG(genderType, "avatar-sm")}
+          <div class="dispatch-info">
+            <strong>Buddy #B-${buddyCount} (${name})</strong>
+            <span>Standby in ${zone} (500m)</span>
+          </div>
         </div>
         <span class="status-tag tag-safe">Registered</span>
       `;
       list.prepend(row);
-      closeModal();
-      showToast(`Welcome, ${name}! Registered as Care Buddy in ${zone}.`);
+      document.getElementById("buddy-name").value = "";
+      showToast(`Welcome, ${name}! Registered as Care Buddy.`);
     }
 
     function showToast(msg) {
@@ -1310,7 +1290,15 @@
       setTimeout(() => t.classList.remove("show"), 3000);
     }
 
-    // Initialize table on load
+    // Hydrate static avatars & initial table
+    document.getElementById("alert-av-1").innerHTML = getAvatarSVG("elder-m");
+    document.getElementById("alert-av-2").innerHTML = getAvatarSVG("elder-f");
+    document.getElementById("alert-av-3").innerHTML = getAvatarSVG("elder-f");
+
+    document.getElementById("disp-av-1").innerHTML = getAvatarSVG("young-m", "avatar-sm");
+    document.getElementById("disp-av-2").innerHTML = getAvatarSVG("young-f", "avatar-sm");
+    document.getElementById("disp-av-3").innerHTML = getAvatarSVG("elder-m", "avatar-sm");
+
     renderTable();
   </script>
 </body>
